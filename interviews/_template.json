@@ -1,0 +1,15 @@
+{
+  "title": "ตัวอย่างแบบสัมภาษณ์ (คัดลอกไปตั้งชื่อเป็น u6 / c6 / t13 / a18 / s60 .json)",
+  "version": 1,
+  "intro": "ข้อความแนะนำก่อนเริ่มสัมภาษณ์ (ไม่บังคับ)",
+  "questions": [
+    { "id": "brush_freq", "section": "พฤติกรรม", "text": "แปรงฟันวันละกี่ครั้ง", "type": "single", "required": true,
+      "options": ["ไม่ได้แปรง", "1 ครั้ง", "2 ครั้ง", "มากกว่า 2 ครั้ง"] },
+    { "id": "sweet", "text": "ดื่มน้ำหวาน/ขนมหวานบ่อยแค่ไหน", "type": "scale", "min": 1, "max": 5, "minLabel": "ไม่เคย", "maxLabel": "ทุกวัน" },
+    { "id": "pain", "text": "ปวดฟันในรอบ 12 เดือนที่ผ่านมาหรือไม่", "type": "yesno" },
+    { "id": "pain_where", "text": "ปวดบริเวณใด", "type": "text", "showIf": { "q": "pain", "eq": true } },
+    { "id": "habits", "text": "พฤติกรรมที่เกี่ยวข้อง (เลือกได้หลายข้อ)", "type": "multi",
+      "options": [ { "value": "bottle", "label": "ดูดขวดนมตอนนอน" }, { "value": "smoke", "label": "สูบบุหรี่" }, "อื่น ๆ" ] },
+    { "id": "last_visit", "text": "พบทันตแพทย์ครั้งล่าสุดเมื่อกี่เดือนก่อน", "type": "number", "min": 0, "max": 600, "unit": "เดือน" }
+  ]
+}
