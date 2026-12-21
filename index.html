@@ -17,6 +17,12 @@
 .t:focus-visible,.nav-item:focus-visible,.tab:focus-visible,.btn:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 #toast{position:fixed;right:16px;bottom:80px;z-index:10001}
 @media(max-width:900px){#app #codes{max-height:40vh}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#codes{bottom:76px}#app .view{padding:16px 14px 90px}}
+.sh{display:flex;align-items:center;gap:8px}.sh>div{margin-right:auto}.sh h2{margin:0}#pic svg{width:44px;height:68px;display:block}
+.films{display:flex;gap:8px;overflow-x:auto}.films img{height:84px;border-radius:8px;background:#000}#fill{width:100%;margin-top:8px}
+#codes .btn{min-height:52px;font-size:1rem}#codes .g{margin:8px 0}
+@media(max-width:900px){body{font-size:17px}#app .btn,#app .tab,#app input,#app select{min-height:48px;font-size:1rem}
+#app .view{padding:12px 8px 90px}#app .card{padding:12px 8px}#app #codes{position:fixed;left:0;right:0;bottom:66px;margin:0;border-radius:18px 18px 0 0;max-height:48vh;padding:12px;box-shadow:0 -8px 24px #0b2a5b33}
+#codes .g{grid-template-columns:1fr 1fr}#tools.g{grid-template-columns:1fr 1fr 1fr}#exam:has(#codes:not([hidden])){padding-bottom:50vh}.page-head h1{font-size:1.3rem}}
 </style></head><body>
 <div id="login-screen"><div class="login-wrapper"><div class="login-left"><h2>Dental Outreach</h2><h4>ตรวจสุขภาพช่องปาก ออกหน่วย</h4><p>ส่งตรวจ บันทึกบนผังฟัน และส่งต่อ</p></div>
 <div class="login-right"><h3>เข้าสู่ระบบ</h3><div class="field"><label>อีเมล<input id="email" type="email" autocomplete="username"></label></div><div class="field"><label>รหัสผ่าน<input id="pw" type="password" autocomplete="current-password"></label></div><button id="in" class="btn primary">เข้าสู่ระบบ</button></div></div></div>
@@ -26,7 +32,7 @@
 <div class="v" id="v-home"><div class="hero"><h1>คิวตรวจของรอบนี้</h1><p>เลือกรอบออกหน่วยที่แถบด้านบน แล้วกด “ตรวจ” ที่ชื่อผู้รับบริการ</p><div class="hero-tools"><button class="btn" data-go="reg"><i class="fa-solid fa-user-plus"></i>ส่งตรวจ</button></div></div><div class="cards" id="stats"></div><section class="card table-card"><div class="scroll"><table class="table" id="queue"></table></div></section><section class="card"><details><summary>เริ่มออกหน่วยใหม่</summary><div class="g" id="sf"><div class="field"><label>ชื่อหน่วยออกตรวจ *<input name="name" ></label></div><div class="field"><label>วันที่ออกตรวจ *<input name="visit_date" type="date"></label></div><div class="field"><label>สถานที่ *<input name="place" ></label></div><div class="field"><label>โรงเรียน / รพ.สต.<input name="org" ></label></div><div class="field"><label>ผู้รับผิดชอบ<input name="owner" ></label></div><div class="field"><label>ทันตบุคลากร<input name="staff" ></label></div><div class="field"><label>หมายเหตุ<input name="note" ></label></div><button id="addS" class="btn primary">บันทึกรอบ</button></div></details></section></div>
 <div class="v" id="v-reg" hidden><div class="page-head"><div><h1>ส่งตรวจ</h1><p>ค้นหาคนเดิมก่อน ถ้าไม่พบจึงลงทะเบียนใหม่</p></div></div><section class="card"><h2>ผู้รับบริการเดิม</h2><div class="g"><div class="field"><label>ค้นหาชื่อหรือ HN<input id="q" type="search"></label></div><div class="field"><label>ผลการค้นหา<select id="pt"></select></label></div><button id="send" class="btn primary">ส่งตรวจ</button></div></section><section class="card"><h2>ลงทะเบียนใหม่</h2><div class="g" id="pf"><div class="field"><label>HN (ถ้ามี)<input name="hn" ></label></div><div class="field"><label>ชื่อ-นามสกุล *<input name="full_name" ></label></div><div class="field"><label>วันเกิด *<input name="birth_date" type="date"></label></div><div class="field"><label>เบอร์โทร<input name="phone" type="tel"></label></div><div class="field"><label>โรงเรียน / ชั้น<input name="school" ></label></div><div class="field"><label>ผู้ปกครอง (กรณีเด็ก)<input name="guardian" ></label></div><div class="field"><label>เพศ<select name="sex"><option>ชาย</option><option>หญิง</option></select></label></div><label class="check"><input name="consent" type="checkbox"> ได้รับความยินยอมแล้ว</label><button id="addP" class="btn primary">ลงทะเบียนและส่งตรวจ</button></div></section></div>
 <div class="v" id="v-chart" hidden><div class="page-head"><div><h1 id="info">ตรวจฟัน</h1><p>ขวาของผู้รับบริการอยู่ซ้ายจอ</p></div><select id="hist" class="compact" hidden></select></div><div id="noexam" class="card empty">ยังไม่ได้เลือกผู้รับบริการ<br><button class="btn primary" data-go="home">ไปที่คิวตรวจ</button></div>
-<div id="exam" hidden><section class="card"><div class="tabs" id="tabs"><button class="tab" data-view="p">ฟันแท้</button><button class="tab" data-view="d">ฟันน้ำนม</button><button class="tab" data-view="m">ฟันผสม</button></div><select id="view" hidden><option value="p"></option><option value="d"></option><option value="m"></option></select><div class="scroll" id="chart"></div></section><section class="card" id="codes" hidden></section><section class="card"><h2>เนื้อเยื่ออ่อน</h2><div class="g" id="soft"></div></section><section class="card"><h2>สรุปและแผนการดูแล</h2><div id="sum"></div><div class="g" id="plans"></div><div class="field"><label>หน่วยที่ส่งต่อ วันนัด หมายเหตุ<textarea id="note" rows="3"></textarea></label></div><button id="save" class="btn primary">บันทึกผลตรวจ</button></section></div></div>
+<div id="exam" hidden><section class="card"><div class="tabs" id="tabs"><button class="tab" data-view="p">ฟันแท้</button><button class="tab" data-view="d">ฟันน้ำนม</button><button class="tab" data-view="m">ฟันผสม</button></div><select id="view" hidden><option value="p"></option><option value="d"></option><option value="m"></option></select><div id="chart"></div><button class="btn" id="fill">ซี่ที่ยังว่าง = ปกติ</button></section><section class="card" id="codes" hidden></section><section class="card"><h2>เนื้อเยื่ออ่อน</h2><div class="g" id="soft"></div></section><section class="card"><h2>สรุปและแผนการดูแล</h2><div id="sum"></div><div class="g" id="plans"></div><div class="field"><label>หน่วยที่ส่งต่อ วันนัด หมายเหตุ<textarea id="note" rows="3"></textarea></label></div><button id="save" class="btn primary">บันทึกผลตรวจ</button></section></div></div>
 <div class="v" id="v-rep" hidden><div class="page-head"><div><h1>รายงาน</h1><p>ข้อมูลของรอบออกหน่วยที่เลือก</p></div></div><section class="card"><button id="csv" class="btn primary"><i class="fa-solid fa-download"></i>ส่งออก CSV รายซี่</button></section><section class="card table-card"><h2>ส่งต่อทันตแพทย์</h2><div class="scroll"><table class="table" id="refs"></table></div></section></div>
 </main></div><nav class="mobile-nav"><button class="mn-item" data-go="home"><i class="fa-solid fa-list-check"></i><span>คิววันนี้</span></button><button class="mn-item" data-go="reg"><i class="fa-solid fa-user-plus"></i><span>ส่งตรวจ</span></button><button class="mn-item" data-go="chart"><i class="fa-solid fa-tooth"></i><span>ตรวจฟัน</span></button><button class="mn-item" data-go="rep"><i class="fa-solid fa-file-export"></i><span>รายงาน</span></button></nav></div><div id="toast" class="toast" role="status" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -51,17 +57,43 @@ function shape(n){const k=n%10,molar=isP(n)?k>5:k>3,pre=isP(n)&&(k==4||k==5);
   const root=molar?'M4 35L7 6L14 28L18 22L22 28L29 6L32 35Z':'M9 35Q13 2 18 2T27 35Z';
   const up=n<30||(n>50&&n<70);
   return f=>`<svg viewBox="0 0 36 58"><g ${up?'':'transform="translate(0 58) scale(1 -1)"'} stroke="#344" stroke-width="1.2"><path d="${root}" fill="#f4ead5"/><path d="${crown}" fill="${f}"/></g></svg>`}
-function draw(){const v=$('view').value;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view==v));$('chart').textContent='';
-  const rows=v=='p'?[ARCH.P[0],ARCH.P[1]]:v=='d'?[ARCH.D[0],ARCH.D[1]]:[ARCH.P[0],ARCH.D[0],ARCH.D[1],ARCH.P[1]];
-  rows.forEach(row=>{const d=document.createElement('div');d.className='arch';row.forEach((n,i)=>{const c=teeth[n],x=c&&code(n,c),b=document.createElement('button');
-    b.className='t'+(sel==n?' on':'')+(i==row.length/2-1?' mid':'');b.innerHTML=`${n}${shape(n)(x?x[3]:'#fff')}<b>${c?c.code:'–'}</b>`;b.onclick=()=>{sel=n;draw()};d.append(b)});$('chart').append(d)});
-  panel();summary()}
-function panel(){const p=$('codes');p.hidden=!sel;if(!sel)return;p.innerHTML=`<h2>ฟันซี่ ${sel}</h2><div class="g"></div>`;const g=p.lastChild;
-  const add=(t,fn,bg)=>{const b=document.createElement('button');b.textContent=t;b.className='btn';if(bg){const w=document.createElement('span');w.className='sw';w.style.background=bg;b.prepend(w)}b.onclick=fn;g.append(b)};
-  CODES.forEach((x,i)=>{const c=isP(sel)?x[0]:x[1];add(`${c} ${x[2]}`,()=>{(past[sel]??=[]).push(teeth[sel]);teeth[sel]={code:c,i};draw()},x[3])});
-  add('ย้อนกลับซี่นี้',()=>{if(past[sel]?.length){teeth[sel]=past[sel].pop();if(!teeth[sel])delete teeth[sel];draw()}});
-  add('ล้างซี่นี้',()=>{(past[sel]??=[]).push(teeth[sel]);delete teeth[sel];draw()});
-  add('ปิด',()=>{sel=null;draw()})}
+const type=n=>{const k=n%10;return isP(n)?(k>5?'กรามใหญ่':k>3?'กรามน้อย':k==3?'เขี้ยว':'ตัด'):(k>3?'กราม':k==3?'เขี้ยว':'ตัด')};
+const rows=()=>{const v=$('view').value;return v=='p'?[[ARCH.P[0]],[ARCH.P[1]]]:v=='d'?[[ARCH.D[0]],[ARCH.D[1]]]:[[ARCH.P[0],ARCH.D[0]],[ARCH.P[1],ARCH.D[1]]]};
+function tooth(n,x,y,a,k){const c=teeth[n],col=c?code(n,c)?.[3]:'#fffdf6',t=type(n),m=t.startsWith('กราม'),
+  w=(m?(t=='กรามน้อย'?15:18):t=='เขี้ยว'?13:12)*k,h=(m?(t=='กรามน้อย'?14:17):t=='เขี้ยว'?14:11)*k;
+  const body=m?`M${-w} ${-h*.5}Q${-w} ${-h} ${-w*.4} ${-h}Q0 ${-h*.8} ${w*.4} ${-h}Q${w} ${-h} ${w} ${-h*.5}Q${w*.85} 0 ${w} ${h*.5}Q${w} ${h} ${w*.4} ${h}Q0 ${h*.8} ${-w*.4} ${h}Q${-w} ${h} ${-w} ${h*.5}Q${-w*.85} 0 ${-w} ${-h*.5}Z`:`M${-w} 0Q${-w} ${-h} 0 ${-h}Q${w} ${-h} ${w} 0Q${w*.7} ${h} 0 ${h}Q${-w*.7} ${h} ${-w} 0Z`;
+  const line=m?`M${-w*.55} 0Q0 ${h*.2} ${w*.55} 0M0 ${-h*.6}V${h*.6}`:t=='เขี้ยว'?`M${-w*.5} 0L0 ${-h*.3}L${w*.5} 0`:`M${-w*.6} 0Q0 ${h*.3} ${w*.6} 0`;
+  return `<g data-n="${n}" role="button" tabindex="0" aria-label="ฟัน ${n}" transform="translate(${x} ${y})" style="cursor:pointer"><g transform="rotate(${a})"><path d="${body}" fill="${col}" stroke="${sel==n?'var(--brand)':'#56606b'}" stroke-width="${sel==n?3.5:1.3}"/><path d="${line}" fill="none" stroke="#8b8f95" stroke-width="1"/></g><text y="4" text-anchor="middle" font-size="${12*k+1}" font-weight="700" fill="#14213d">${c?c.code:''}</text></g>`}
+function jaw(arcs,low){let out='';const P=(rx,ry,t)=>[200+rx*Math.cos(t),low?30+ry*Math.sin(t):230-ry*Math.sin(t)];
+  const gum=(rx,ry)=>{const a=P(rx,ry,Math.PI),b=P(rx,ry,0);return `<path d="M${a}A${rx} ${ry} 0 0 ${low?0:1} ${b}" fill="none" stroke="#f4aaa5" stroke-width="42" stroke-linecap="round"/>`};
+  arcs.forEach((row,j)=>{const rx=j?92:150,ry=j?118:188,k=j?.8:row.length<12?1.35:1;out+=gum(rx,ry);row.forEach((n,i)=>{const t=Math.PI*(1-(i+.5)/row.length),[x,y]=P(rx,ry,t),[lx,ly]=P(rx+(j?-32:35),ry+(j?-32:35),t);
+    const deg=Math.atan2((low?1:-1)*Math.cos(t)*ry,-Math.sin(t)*rx)*180/Math.PI*(low?-1:1);
+    out+=`<text x="${lx}" y="${ly+4}" text-anchor="middle" font-size="12" fill="var(--mut)">${n}</text>`+tooth(n,x,y,low?-deg:deg,k)})});
+  return `<svg viewBox="-12 0 424 262" style="width:100%;max-width:520px;display:block;margin:auto"><text x="200" y="${low?80:180}" text-anchor="middle" font-size="14" fill="var(--mut)">${low?'ฟันล่าง':'ฟันบน'}</text><text x="6" y="${low?14:256}" font-size="12" fill="var(--mut)">ขวา</text><text x="370" y="${low?14:256}" font-size="12" fill="var(--mut)">ซ้าย</text>${out}</svg>`}
+function draw(){const v=$('view').value;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view==v));
+  $('chart').innerHTML=rows().map((a,i)=>jaw(a,i==1)).join('');
+  $('chart').querySelectorAll('[data-n]').forEach(g=>g.onclick=g.onkeydown=e=>{if(e.type=='keydown'&&e.key!='Enter')return;choose(+g.dataset.n)});panel();summary()}
+function choose(n){sel=n;draw();films();const g=$('chart').querySelector(`[data-n="${n}"]`);if(g&&innerWidth<900)scrollBy({top:g.closest('svg').getBoundingClientRect().top-70,behavior:'smooth'})}
+const order=()=>rows().flat(2);
+function step(d){const o=order();choose(o[(o.indexOf(sel)+d+o.length)%o.length])}
+function set(n,c){(past[n]??=[]).push(teeth[n]);if(c)teeth[n]=c;else delete teeth[n]}
+function panel(){const p=$('codes');p.hidden=!sel;if(!sel){p.dataset.n='';return}
+  if(p.dataset.n!=sel){p.dataset.n=sel;const k=sel%10,q=Math.floor(sel/10)%4;
+    p.innerHTML=`<div class="sh"><span id="pic"></span><div><h2>ซี่ ${sel}</h2><small>ฟัน${type(sel)} ${q==1||q==2?'บน':'ล่าง'}${q==1||q==0?'ขวา':'ซ้าย'}</small></div><button class="btn" id="prev" aria-label="ซี่ก่อนหน้า">◀</button><button class="btn" id="next" aria-label="ซี่ถัดไป">▶</button><button class="btn" id="close" aria-label="ปิด">✕</button></div><div class="g" id="main"></div><div class="g" id="tools"></div><div id="films" class="films"></div><details><summary>รหัสอื่น</summary><div class="g" id="more"></div></details>`;
+    CODES.forEach((x,i)=>{const n=sel,c=isP(n)?x[0]:x[1],b=document.createElement('button');b.className='btn';b.innerHTML=`<span class="sw" style="background:${x[3]}"></span>${c} ${x[2]}`;
+      b.onclick=()=>{set(n,{code:c,i});const o=order(),nx=o[o.indexOf(n)+1];if(nx)choose(nx);else draw()};$([0,3,5,6].includes(i)?'main':'more').append(b)});
+    const add=(t,fn)=>{const b=document.createElement('button');b.className='btn';b.textContent=t;b.onclick=fn;$('tools').append(b)};
+    add('ย้อนกลับซี่นี้',()=>{const h=past[sel];if(!h?.length)return;const c=h.pop();if(c)teeth[sel]=c;else delete teeth[sel];draw()});add('ล้างซี่นี้',()=>{set(sel);draw()});
+    const f=document.createElement('label');f.className='btn primary';f.innerHTML='<i class="fa-solid fa-camera"></i> แนบฟิล์ม<input type="file" accept="image/*" hidden>';f.lastChild.onchange=e=>upload(e.target.files[0],sel);if(me?.role!='viewer')$('tools').append(f);
+    $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('close').onclick=()=>{sel=null;draw()}}
+  const c=teeth[sel];$('pic').innerHTML=shape(sel)(c?code(sel,c)?.[3]:'#fffdf6')}
+async function films(){const n=sel,pid=$('pt').value,box=$('films');if(!n||!box)return;box.textContent='';
+  const dir=`${pid}/${n}`,list=await run(db.storage.from('films').list(dir,{sortBy:{column:'name',order:'desc'}}));if(!list?.length)return;
+  const urls=await run(db.storage.from('films').createSignedUrls(list.map(f=>`${dir}/${f.name}`),600));if(sel!=n)return;
+  box.replaceChildren(...urls.map((u,i)=>{const a=document.createElement('a'),m=new Image();a.href=u.signedUrl;a.target='_blank';a.rel='noopener';m.src=u.signedUrl;m.alt=`ฟิล์มซี่ ${n} ${new Date(+list[i].name.split('.')[0]).toLocaleDateString('th-TH')}`;a.append(m);return a}))}
+async function upload(file,n){if(!file)return;say('กำลังอัปโหลดฟิล์ม');const img=await createImageBitmap(file),k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));await run(db.storage.from('films').upload(`${$('pt').value}/${n}/${Date.now()}.jpg`,blob,{contentType:'image/jpeg'}));say('แนบฟิล์มซี่ '+n+' แล้ว');films()}
+function fillSound(){order().forEach(n=>{if(!teeth[n])set(n,{code:isP(n)?'0':'A',i:0})});draw();say('บันทึกซี่ที่ว่างเป็นปกติแล้ว ตรวจทานก่อนบันทึกผล')}
 function calc(){const s={};for(const [set,list] of [['permanent',['1','2','4','3']],['primary',['B','C','E','D']]]){
   const c=Object.entries(teeth).filter(([n])=>isP(+n)==(set=='permanent')).map(x=>x[1].code),n=a=>c.filter(x=>a.includes(x)).length;
   const d=n(list.slice(0,2)),m=n([list[2]]),f=n([list[3]]);
@@ -69,7 +101,7 @@ function calc(){const s={};for(const [set,list] of [['permanent',['1','2','4','3
 function summary(){const s=calc();$('sum').innerHTML=[['permanent','ฟันแท้','DMFT'],['primary','ฟันน้ำนม','deft']].map(([k,t,i])=>{const x=s[k];return `<p><b>${t}</b> บันทึก ${x.recorded} ซี่, ผุ ${x.decayed}, ถอนเพราะผุ ${x.missing}, อุด ${x.filled}, <b>${i} ${x.index}</b>, ผุระยะแรก ${x.early}</p>`}).join('')}
 function form(softV={},plansV=[]){$('soft').textContent='';SOFT.forEach(n=>{const d=document.createElement('label');d.className='field';d.textContent=n;const s=document.createElement('select');['ไม่ได้ตรวจ','ปกติ','พบความผิดปกติ'].forEach(v=>s.add(opt(v,v)));const t=document.createElement('input');t.placeholder='รายละเอียด ตำแหน่ง';s.value=softV[n]?.status||'ไม่ได้ตรวจ';t.value=softV[n]?.detail||'';s.dataset.n=n;d.append(s,t);$('soft').append(d)});
   $('plans').innerHTML=PLANS.map(p=>`<label class="check"><input type="checkbox" value="${p}" ${plansV.includes(p)?'checked':''}> ${p}</label>`).join('')}
-function load(e){teeth=structuredClone(e?.teeth||{});past={};sel=null;revises=e?.id||null;$('note').value=e?.note||'';form(e?.soft||{},e?.plans||[]);draw()}
+function load(e){$('codes').dataset.n='';teeth=structuredClone(e?.teeth||{});past={};sel=null;revises=e?.id||null;$('note').value=e?.note||'';form(e?.soft||{},e?.plans||[]);draw()}
 async function run(q){const {data,error}=await q;if(error){say('ทำรายการไม่สำเร็จ: '+error.message);throw error}return data}
 const read=id=>Object.fromEntries([...$(id).querySelectorAll('[name]')].map(e=>[e.name,e.type=='checkbox'?e.checked:e.value.trim()||null]));
 async function sessions(){const d=await run(db.from('sessions').select().order('visit_date',{ascending:false}));$('ses').replaceChildren(...d.map(x=>opt(x.id,`${x.visit_date} ${x.name}`)));stats()}
@@ -99,7 +131,7 @@ async function csv(){const rows=[['วันที่','HN','ชื่อ','เ�
 async function start(){const {data:{user}}=await db.auth.getUser();if(!user)return;me=await run(db.from('profiles').select().eq('id',user.id).maybeSingle());
   if(!me){say('บัญชีนี้ยังไม่มีโปรไฟล์ ติดต่อผู้ดูแลระบบ');return}
   $('login-screen').hidden=true;$('app').hidden=false;$('out').hidden=false;$('who').textContent=`${me.full_name} (${me.role}, DentType ${me.dent_type})`;
-  const ro=me.role=='viewer';['save','addS','addP','send'].forEach(i=>$(i).hidden=ro);await sessions();await search()}
+  const ro=me.role=='viewer';['save','addS','addP','send','fill'].forEach(i=>$(i).hidden=ro);await sessions();await search()}
 $('in').onclick=async()=>{await run(db.auth.signInWithPassword({email:$('email').value,password:$('pw').value}));start()};
 $('out').onclick=async()=>{await db.auth.signOut();location.reload()};
 $('addS').onclick=async()=>{const v=read('sf');if(!v.name||!v.place||!v.visit_date)return say('กรอกชื่อ วันที่ และสถานที่');await run(db.from('sessions').insert(v));sessions()};
@@ -107,7 +139,7 @@ $('addP').onclick=async()=>{const v=read('pf');if(!v.full_name||!v.birth_date||!
 $('save').onclick=async()=>{if(!$('ses').value)return say('เลือกรอบออกหน่วยก่อน');if(!Object.keys(teeth).length)return say('ยังไม่ได้บันทึกฟัน');
   const soft={};for(const s of $('soft').querySelectorAll('select')){const detail=s.nextSibling.value.trim();if(s.value=='พบความผิดปกติ'&&!detail)return say('ระบุรายละเอียด: '+s.dataset.n);soft[s.dataset.n]={status:s.value,detail}}
   $('save').disabled=true;try{await run(db.from('exams').insert({patient_id:$('pt').value,session_id:$('ses').value,revises_id:revises,teeth,soft,summary:calc(),plans:[...$('plans').querySelectorAll(':checked')].map(x=>x.value),note:$('note').value,dent_type:me.dent_type}));say('บันทึกผลตรวจแล้ว');await pick();stats()}finally{$('save').disabled=false}};
-$('q').oninput=search;$('send').onclick=()=>$('pt').value?enqueue($('pt').value):say('เลือกผู้รับบริการก่อน');document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{$('view').value=b.dataset.view;sel=null;draw()});document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>go(e.dataset.go));go('home');$('view').onchange=draw;$('ses').onchange=stats;$('csv').onclick=csv;
+$('fill').onclick=fillSound;$('q').oninput=search;$('send').onclick=()=>$('pt').value?enqueue($('pt').value):say('เลือกผู้รับบริการก่อน');document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{$('view').value=b.dataset.view;sel=null;draw()});document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>go(e.dataset.go));go('home');$('view').onchange=draw;$('ses').onchange=stats;$('csv').onclick=csv;
 $('hist').onchange=()=>load(exams.find(e=>e.id==$('hist').value));
 const net=()=>$('net').textContent=navigator.onLine?'ออนไลน์':'ออฟไลน์ (บันทึกไม่ได้)';ononline=onoffline=net;net();start();
 </script></body></html>
