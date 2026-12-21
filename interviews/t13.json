@@ -1,0 +1,780 @@
+{
+ "title": "สำรวจสุขภาพช่องปากแห่งชาติ ครั้งที่ 9: แบบอายุ 15 ปี",
+ "version": 1,
+ "questions": [
+  {
+   "id": "weight",
+   "text": "น้ำหนัก",
+   "type": "number",
+   "section": "ข้อมูลทั่วไป",
+   "unit": "กก.",
+   "min": 1,
+   "max": 300,
+   "step": 0.1
+  },
+  {
+   "id": "height",
+   "text": "ส่วนสูง",
+   "type": "number",
+   "unit": "ซม.",
+   "min": 30,
+   "max": 250,
+   "step": 0.1
+  },
+  {
+   "id": "religion",
+   "text": "ศาสนา",
+   "type": "single",
+   "options": [
+    {
+     "value": 1,
+     "label": "พุทธ"
+    },
+    {
+     "value": 2,
+     "label": "อิสลาม"
+    },
+    {
+     "value": 3,
+     "label": "คริสต์"
+    },
+    {
+     "value": 4,
+     "label": "อื่น ๆ"
+    }
+   ]
+  },
+  {
+   "id": "brush_am",
+   "text": "แปรงฟันตอนเช้า",
+   "type": "single",
+   "section": "พฤติกรรม",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคยแปรง"
+    },
+    {
+     "value": 1,
+     "label": "แปรงบางวัน"
+    },
+    {
+     "value": 2,
+     "label": "แปรงทุกวัน"
+    }
+   ]
+  },
+  {
+   "id": "brush_noon",
+   "text": "แปรงหลังอาหารกลางวัน",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคยแปรง"
+    },
+    {
+     "value": 1,
+     "label": "แปรงบางวัน"
+    },
+    {
+     "value": 2,
+     "label": "แปรงทุกวัน"
+    }
+   ]
+  },
+  {
+   "id": "brush_bed",
+   "text": "แปรงก่อนนอน",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคยแปรง"
+    },
+    {
+     "value": 1,
+     "label": "แปรงบางวัน"
+    },
+    {
+     "value": 2,
+     "label": "แปรงทุกวัน"
+    }
+   ]
+  },
+  {
+   "id": "eat_after",
+   "text": "หลังแปรงก่อนนอน กิน/ดื่มอะไรต่อ",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่"
+    },
+    {
+     "value": 1,
+     "label": "ใช่"
+    }
+   ],
+   "showIf": {
+    "q": "brush_bed",
+    "in": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "brush_min",
+   "text": "แปรงแต่ละครั้งนาน",
+   "type": "single",
+   "options": [
+    {
+     "value": 1,
+     "label": "น้อยกว่า 2 นาที"
+    },
+    {
+     "value": 2,
+     "label": "2 นาทีขึ้นไป"
+    },
+    {
+     "value": 3,
+     "label": "ไม่ทราบ"
+    }
+   ]
+  },
+  {
+   "id": "paste",
+   "text": "ยาสีฟันที่ใช้บ่อยที่สุด",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่ใช้"
+    },
+    {
+     "value": 1,
+     "label": "คอลเกต"
+    },
+    {
+     "value": 2,
+     "label": "ใกล้ชิด"
+    },
+    {
+     "value": 3,
+     "label": "ฟลูออคาริล"
+    },
+    {
+     "value": 4,
+     "label": "ดาร์ลี่"
+    },
+    {
+     "value": 5,
+     "label": "ซิสเท็มมา"
+    },
+    {
+     "value": 6,
+     "label": "ออรัลเมด"
+    },
+    {
+     "value": 7,
+     "label": "โคโดโม"
+    },
+    {
+     "value": 8,
+     "label": "เซนต์แอนดรูว์"
+    },
+    {
+     "value": 9,
+     "label": "พาโรดอนแท็ก"
+    },
+    {
+     "value": 10,
+     "label": "พาโรดอนแท็ก เอฟ"
+    },
+    {
+     "value": 11,
+     "label": "ซอลท์"
+    },
+    {
+     "value": 12,
+     "label": "ซอลท์ เอฟ"
+    },
+    {
+     "value": 13,
+     "label": "เซนโซดายน์"
+    },
+    {
+     "value": 14,
+     "label": "เซนโซดายน์ เอฟ"
+    },
+    {
+     "value": 15,
+     "label": "เทพไทย"
+    },
+    {
+     "value": 16,
+     "label": "เทพไทย เอฟ"
+    },
+    {
+     "value": 17,
+     "label": "เดนติสเต้"
+    },
+    {
+     "value": 18,
+     "label": "เดนติสเต้ เอฟ"
+    },
+    {
+     "value": 19,
+     "label": "ดอกบัวคู่"
+    },
+    {
+     "value": 20,
+     "label": "ดอกบัวคู่ เอฟ"
+    },
+    {
+     "value": 21,
+     "label": "ซูเลียน"
+    },
+    {
+     "value": 22,
+     "label": "ซูเลียน เอฟ"
+    },
+    {
+     "value": 23,
+     "label": "ไฮเฮิร์บ"
+    },
+    {
+     "value": 24,
+     "label": "ไฮเฮิร์บ เอฟ"
+    },
+    {
+     "value": 25,
+     "label": "ออรัลเฮิร์บ"
+    },
+    {
+     "value": 26,
+     "label": "ออรัลเฮิร์บ เอฟ"
+    },
+    {
+     "value": 27,
+     "label": "กิฟฟารีน"
+    },
+    {
+     "value": 28,
+     "label": "กิฟฟารีน เอฟ"
+    },
+    {
+     "value": 29,
+     "label": "แอมเวย์"
+    },
+    {
+     "value": 30,
+     "label": "หมอจุฬา"
+    },
+    {
+     "value": 31,
+     "label": "สปาร์คเคิล"
+    },
+    {
+     "value": 32,
+     "label": "วิเศษนิยม"
+    },
+    {
+     "value": 33,
+     "label": "ผลิตภัณฑ์ชาวบ้าน"
+    },
+    {
+     "value": 34,
+     "label": "อื่น ๆ"
+    }
+   ]
+  },
+  {
+   "id": "bristle",
+   "text": "ขนแปรง (เทียบแปรงตัวอย่าง)",
+   "type": "single",
+   "options": [
+    {
+     "value": 1,
+     "label": "นุ่มเท่ากัน"
+    },
+    {
+     "value": 2,
+     "label": "นุ่มกว่า"
+    },
+    {
+     "value": 3,
+     "label": "แข็งกว่า"
+    }
+   ]
+  },
+  {
+   "id": "clean_other",
+   "text": "ทำความสะอาดฟันวิธีอื่น",
+   "type": "multi",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่ได้ทำ"
+    },
+    {
+     "value": 1,
+     "label": "ไหมขัดฟัน"
+    },
+    {
+     "value": 2,
+     "label": "แปรงซอกฟัน"
+    },
+    {
+     "value": 3,
+     "label": "น้ำยาบ้วนปาก"
+    },
+    {
+     "value": 4,
+     "label": "ไม้จิ้มฟัน"
+    },
+    {
+     "value": 5,
+     "label": "อื่น ๆ"
+    }
+   ]
+  },
+  {
+   "id": "sweet_drink",
+   "text": "ดื่มเครื่องดื่มรสหวานระหว่างมื้อ",
+   "type": "single",
+   "section": "อาหาร",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่ดื่ม/ไม่กิน"
+    },
+    {
+     "value": 1,
+     "label": "1-2 ครั้ง/วัน"
+    },
+    {
+     "value": 2,
+     "label": "3-4 ครั้ง/วัน"
+    },
+    {
+     "value": 3,
+     "label": "5 ครั้ง/วันขึ้นไป"
+    }
+   ]
+  },
+  {
+   "id": "snack",
+   "text": "กินขนมกรุบกรอบ/เบเกอรี่ระหว่างมื้อ",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่ดื่ม/ไม่กิน"
+    },
+    {
+     "value": 1,
+     "label": "1-2 ครั้ง/วัน"
+    },
+    {
+     "value": 2,
+     "label": "3-4 ครั้ง/วัน"
+    },
+    {
+     "value": 3,
+     "label": "5 ครั้ง/วันขึ้นไป"
+    }
+   ]
+  },
+  {
+   "id": "candy",
+   "text": "กินลูกอม",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่กิน"
+    },
+    {
+     "value": 1,
+     "label": "บางวัน"
+    },
+    {
+     "value": 2,
+     "label": "ทุกวัน"
+    }
+   ]
+  },
+  {
+   "id": "candy_n",
+   "text": "ลูกอม: กี่ครั้ง/วัน ครั้งละกี่เม็ด",
+   "type": "text",
+   "showIf": {
+    "q": "candy",
+    "eq": 2
+   }
+  },
+  {
+   "id": "add_sugar",
+   "text": "เติมน้ำตาลในอาหาร",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เติม"
+    },
+    {
+     "value": 1,
+     "label": "เติมบางครั้ง"
+    },
+    {
+     "value": 2,
+     "label": "เติมทุกครั้ง"
+    }
+   ]
+  },
+  {
+   "id": "smoke",
+   "text": "สูบบุหรี่",
+   "type": "single",
+   "section": "พฤติกรรมอื่น",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคยสูบ"
+    },
+    {
+     "value": 1,
+     "label": "เคยสูบ เลิกแล้ว"
+    },
+    {
+     "value": 2,
+     "label": "ยังสูบ"
+    }
+   ]
+  },
+  {
+   "id": "smoke_detail",
+   "text": "ระยะเวลาที่สูบ / มวนต่อวัน / เลิกนานเท่าไร",
+   "type": "text",
+   "showIf": {
+    "q": "smoke",
+    "in": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "tobacco",
+   "text": "ยาสูบรูปแบบอื่น",
+   "type": "multi",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่ใช้"
+    },
+    {
+     "value": 1,
+     "label": "บุหรี่ไฟฟ้า"
+    },
+    {
+     "value": 2,
+     "label": "อื่น ๆ"
+    }
+   ]
+  },
+  {
+   "id": "alcohol",
+   "text": "ดื่มแอลกอฮอล์",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่ดื่ม"
+    },
+    {
+     "value": 1,
+     "label": "เฉพาะเทศกาล"
+    },
+    {
+     "value": 2,
+     "label": "ประจำ (สัปดาห์ละ 1 ครั้งขึ้นไป)"
+    }
+   ]
+  },
+  {
+   "id": "satisfied",
+   "text": "พึงพอใจต่อสุขภาพช่องปาก",
+   "type": "single",
+   "section": "การรับรู้และบริการ",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่พอใจ"
+    },
+    {
+     "value": 1,
+     "label": "ปานกลาง"
+    },
+    {
+     "value": 2,
+     "label": "พอใจมาก"
+    }
+   ]
+  },
+  {
+   "id": "checkup",
+   "text": "12 เดือนนี้ เคยได้รับการตรวจฟัน",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคย"
+    },
+    {
+     "value": 1,
+     "label": "ครูตรวจ"
+    },
+    {
+     "value": 2,
+     "label": "หมอฟันตรวจ"
+    },
+    {
+     "value": 3,
+     "label": "ทั้งครูและหมอฟัน"
+    }
+   ]
+  },
+  {
+   "id": "treated",
+   "text": "12 เดือนนี้ เคยทำฟัน",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคย"
+    },
+    {
+     "value": 1,
+     "label": "เคย"
+    }
+   ]
+  },
+  {
+   "id": "treat_place",
+   "text": "ทำฟันที่ไหน",
+   "type": "multi",
+   "options": [
+    {
+     "value": 1,
+     "label": "หมอฟันมาที่โรงเรียน"
+    },
+    {
+     "value": 2,
+     "label": "รพ.สต."
+    },
+    {
+     "value": 3,
+     "label": "รพ.รัฐ"
+    },
+    {
+     "value": 4,
+     "label": "รพ.เอกชน/คลินิก"
+    }
+   ],
+   "showIf": {
+    "q": "treated",
+    "eq": 1
+   }
+  },
+  {
+   "id": "has_prob",
+   "text": "12 เดือนนี้ มีปัญหาช่องปาก",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่มี"
+    },
+    {
+     "value": 1,
+     "label": "มี"
+    }
+   ]
+  },
+  {
+   "id": "problems",
+   "text": "ปัญหาหรือผลกระทบ",
+   "type": "multi",
+   "options": [
+    {
+     "value": 1,
+     "label": "อาหารติดซอกฟัน"
+    },
+    {
+     "value": 2,
+     "label": "ปวดฟัน"
+    },
+    {
+     "value": 3,
+     "label": "แผลในปาก"
+    },
+    {
+     "value": 4,
+     "label": "กินอาหารได้ช้า"
+    },
+    {
+     "value": 5,
+     "label": "เคี้ยวลำบาก"
+    },
+    {
+     "value": 6,
+     "label": "กลิ่นปาก"
+    },
+    {
+     "value": 7,
+     "label": "นอนไม่หลับ"
+    },
+    {
+     "value": 8,
+     "label": "อื่น ๆ"
+    }
+   ],
+   "showIf": {
+    "q": "has_prob",
+    "eq": 1
+   }
+  },
+  {
+   "id": "rights",
+   "text": "สิทธิการรักษา",
+   "type": "multi",
+   "options": [
+    {
+     "value": 1,
+     "label": "บัตรทอง"
+    },
+    {
+     "value": 2,
+     "label": "ประกันสังคม"
+    },
+    {
+     "value": 3,
+     "label": "ข้าราชการ"
+    },
+    {
+     "value": 4,
+     "label": "ประกันเอกชน"
+    },
+    {
+     "value": 5,
+     "label": "สวัสดิการหน่วยงาน"
+    },
+    {
+     "value": 6,
+     "label": "อื่น ๆ"
+    },
+    {
+     "value": 7,
+     "label": "ไม่ทราบ"
+    }
+   ]
+  },
+  {
+   "id": "want_info",
+   "text": "ต้องการความรู้จากแหล่งใด",
+   "type": "multi",
+   "options": [
+    {
+     "value": 1,
+     "label": "สื่อออนไลน์"
+    },
+    {
+     "value": 2,
+     "label": "วิทยุ"
+    },
+    {
+     "value": 3,
+     "label": "เสียงตามสาย"
+    },
+    {
+     "value": 4,
+     "label": "โปสเตอร์/แผ่นพับ"
+    },
+    {
+     "value": 5,
+     "label": "โทรทัศน์"
+    },
+    {
+     "value": 6,
+     "label": "พ่อแม่/ญาติ"
+    },
+    {
+     "value": 7,
+     "label": "ครู"
+    },
+    {
+     "value": 8,
+     "label": "บุคลากรสาธารณสุข"
+    },
+    {
+     "value": 9,
+     "label": "อสม."
+    },
+    {
+     "value": 10,
+     "label": "เพื่อน"
+    },
+    {
+     "value": 11,
+     "label": "หนังสือ/วารสาร"
+    },
+    {
+     "value": 12,
+     "label": "อื่น ๆ"
+    }
+   ]
+  },
+  {
+   "id": "want_topic",
+   "text": "ต้องการความรู้เรื่องใด",
+   "type": "multi",
+   "options": [
+    {
+     "value": 1,
+     "label": "วิธีทำความสะอาด"
+    },
+    {
+     "value": 2,
+     "label": "สิทธิทำฟัน"
+    },
+    {
+     "value": 3,
+     "label": "โรคในช่องปาก"
+    },
+    {
+     "value": 4,
+     "label": "การจัดฟัน"
+    },
+    {
+     "value": 5,
+     "label": "ผลิตภัณฑ์ทำความสะอาด"
+    },
+    {
+     "value": 6,
+     "label": "การฟอกสีฟัน"
+    },
+    {
+     "value": 7,
+     "label": "อาหารกับสุขภาพช่องปาก"
+    },
+    {
+     "value": 8,
+     "label": "อื่น ๆ"
+    }
+   ]
+  }
+ ]
+}

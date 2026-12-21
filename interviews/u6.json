@@ -1,0 +1,134 @@
+{
+ "title": "สำรวจสุขภาพช่องปากแห่งชาติ ครั้งที่ 9: แบบอายุ 3 และ 5 ปี",
+ "version": 1,
+ "questions": [
+  {
+   "id": "brushed_today",
+   "text": "เช้านี้ก่อนมา ได้แปรงฟันหรือไม่",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่ได้แปรง"
+    },
+    {
+     "value": 1,
+     "label": "แปรง"
+    },
+    {
+     "value": 2,
+     "label": "ไม่ตอบ"
+    }
+   ]
+  },
+  {
+   "id": "who_brush",
+   "text": "อยู่บ้าน ใครแปรงฟันให้",
+   "type": "single",
+   "options": [
+    {
+     "value": 1,
+     "label": "แปรงเอง"
+    },
+    {
+     "value": 2,
+     "label": "พ่อแม่/ผู้ปกครอง"
+    },
+    {
+     "value": 3,
+     "label": "แปรงเองแล้วผู้ปกครองแปรงซ้ำ"
+    },
+    {
+     "value": 4,
+     "label": "ไม่ตอบ"
+    }
+   ]
+  },
+  {
+   "id": "milk",
+   "text": "อยู่บ้าน กินนมรสอะไร",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่กิน"
+    },
+    {
+     "value": 1,
+     "label": "จืด"
+    },
+    {
+     "value": 2,
+     "label": "หวาน"
+    },
+    {
+     "value": 3,
+     "label": "เปรี้ยว"
+    },
+    {
+     "value": 4,
+     "label": "ไม่ตอบ"
+    }
+   ]
+  },
+  {
+   "id": "bottle",
+   "text": "ยังดูดนมจากขวด",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่ใช่"
+    },
+    {
+     "value": 1,
+     "label": "ใช่"
+    },
+    {
+     "value": 2,
+     "label": "ไม่ตอบ"
+    }
+   ]
+  },
+  {
+   "id": "brush_school",
+   "text": "อยู่โรงเรียน แปรงฟันหรือไม่",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่ได้แปรง"
+    },
+    {
+     "value": 1,
+     "label": "แปรง"
+    },
+    {
+     "value": 2,
+     "label": "ไม่ตอบ"
+    }
+   ],
+   "hint": "ถามเมื่ออายุ 5 ปี"
+  },
+  {
+   "id": "bad_pain",
+   "text": "เคยปวดฟันจนร้องไห้/นอนไม่หลับ/เคี้ยวไม่ได้",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคย"
+    },
+    {
+     "value": 1,
+     "label": "เคย"
+    },
+    {
+     "value": 2,
+     "label": "ไม่ตอบ"
+    }
+   ],
+   "hint": "ถามเมื่ออายุ 5 ปี"
+  }
+ ]
+}

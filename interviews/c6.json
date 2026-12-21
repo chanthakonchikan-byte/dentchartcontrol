@@ -1,0 +1,1016 @@
+{
+ "title": "สำรวจสุขภาพช่องปากแห่งชาติ ครั้งที่ 9: แบบอายุ 12 ปี",
+ "version": 1,
+ "questions": [
+  {
+   "id": "weight",
+   "text": "น้ำหนัก",
+   "type": "number",
+   "section": "ข้อมูลทั่วไป",
+   "unit": "กก.",
+   "min": 1,
+   "max": 300,
+   "step": 0.1
+  },
+  {
+   "id": "height",
+   "text": "ส่วนสูง",
+   "type": "number",
+   "unit": "ซม.",
+   "min": 30,
+   "max": 250,
+   "step": 0.1
+  },
+  {
+   "id": "religion",
+   "text": "ศาสนา",
+   "type": "single",
+   "options": [
+    {
+     "value": 1,
+     "label": "พุทธ"
+    },
+    {
+     "value": 2,
+     "label": "อิสลาม"
+    },
+    {
+     "value": 3,
+     "label": "คริสต์"
+    },
+    {
+     "value": 4,
+     "label": "อื่น ๆ"
+    }
+   ]
+  },
+  {
+   "id": "brush_am",
+   "text": "แปรงฟันตอนเช้า",
+   "type": "single",
+   "section": "พฤติกรรม",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคยแปรง"
+    },
+    {
+     "value": 1,
+     "label": "แปรงบางวัน"
+    },
+    {
+     "value": 2,
+     "label": "แปรงทุกวัน"
+    }
+   ]
+  },
+  {
+   "id": "brush_noon",
+   "text": "แปรงหลังอาหารกลางวัน",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคยแปรง"
+    },
+    {
+     "value": 1,
+     "label": "แปรงบางวัน"
+    },
+    {
+     "value": 2,
+     "label": "แปรงทุกวัน"
+    }
+   ]
+  },
+  {
+   "id": "brush_bed",
+   "text": "แปรงก่อนนอน",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคยแปรง"
+    },
+    {
+     "value": 1,
+     "label": "แปรงบางวัน"
+    },
+    {
+     "value": 2,
+     "label": "แปรงทุกวัน"
+    }
+   ]
+  },
+  {
+   "id": "eat_after",
+   "text": "หลังแปรงก่อนนอน กิน/ดื่มอะไรต่อ",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่"
+    },
+    {
+     "value": 1,
+     "label": "ใช่"
+    }
+   ],
+   "showIf": {
+    "q": "brush_bed",
+    "in": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "brush_min",
+   "text": "แปรงแต่ละครั้งนาน",
+   "type": "single",
+   "options": [
+    {
+     "value": 1,
+     "label": "น้อยกว่า 2 นาที"
+    },
+    {
+     "value": 2,
+     "label": "2 นาทีขึ้นไป"
+    },
+    {
+     "value": 3,
+     "label": "ไม่ทราบ"
+    }
+   ]
+  },
+  {
+   "id": "paste",
+   "text": "ยาสีฟันที่ใช้บ่อยที่สุด",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่ใช้"
+    },
+    {
+     "value": 1,
+     "label": "คอลเกต"
+    },
+    {
+     "value": 2,
+     "label": "ใกล้ชิด"
+    },
+    {
+     "value": 3,
+     "label": "ฟลูออคาริล"
+    },
+    {
+     "value": 4,
+     "label": "ดาร์ลี่"
+    },
+    {
+     "value": 5,
+     "label": "ซิสเท็มมา"
+    },
+    {
+     "value": 6,
+     "label": "ออรัลเมด"
+    },
+    {
+     "value": 7,
+     "label": "โคโดโม"
+    },
+    {
+     "value": 8,
+     "label": "เซนต์แอนดรูว์"
+    },
+    {
+     "value": 9,
+     "label": "พาโรดอนแท็ก"
+    },
+    {
+     "value": 10,
+     "label": "พาโรดอนแท็ก เอฟ"
+    },
+    {
+     "value": 11,
+     "label": "ซอลท์"
+    },
+    {
+     "value": 12,
+     "label": "ซอลท์ เอฟ"
+    },
+    {
+     "value": 13,
+     "label": "เซนโซดายน์"
+    },
+    {
+     "value": 14,
+     "label": "เซนโซดายน์ เอฟ"
+    },
+    {
+     "value": 15,
+     "label": "เทพไทย"
+    },
+    {
+     "value": 16,
+     "label": "เทพไทย เอฟ"
+    },
+    {
+     "value": 17,
+     "label": "เดนติสเต้"
+    },
+    {
+     "value": 18,
+     "label": "เดนติสเต้ เอฟ"
+    },
+    {
+     "value": 19,
+     "label": "ดอกบัวคู่"
+    },
+    {
+     "value": 20,
+     "label": "ดอกบัวคู่ เอฟ"
+    },
+    {
+     "value": 21,
+     "label": "ซูเลียน"
+    },
+    {
+     "value": 22,
+     "label": "ซูเลียน เอฟ"
+    },
+    {
+     "value": 23,
+     "label": "ไฮเฮิร์บ"
+    },
+    {
+     "value": 24,
+     "label": "ไฮเฮิร์บ เอฟ"
+    },
+    {
+     "value": 25,
+     "label": "ออรัลเฮิร์บ"
+    },
+    {
+     "value": 26,
+     "label": "ออรัลเฮิร์บ เอฟ"
+    },
+    {
+     "value": 27,
+     "label": "กิฟฟารีน"
+    },
+    {
+     "value": 28,
+     "label": "กิฟฟารีน เอฟ"
+    },
+    {
+     "value": 29,
+     "label": "แอมเวย์"
+    },
+    {
+     "value": 30,
+     "label": "หมอจุฬา"
+    },
+    {
+     "value": 31,
+     "label": "สปาร์คเคิล"
+    },
+    {
+     "value": 32,
+     "label": "วิเศษนิยม"
+    },
+    {
+     "value": 33,
+     "label": "ผลิตภัณฑ์ชาวบ้าน"
+    },
+    {
+     "value": 34,
+     "label": "อื่น ๆ"
+    }
+   ]
+  },
+  {
+   "id": "sweet_drink",
+   "text": "ดื่มเครื่องดื่มรสหวานระหว่างมื้อ",
+   "type": "single",
+   "section": "อาหาร",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่ดื่ม/ไม่กิน"
+    },
+    {
+     "value": 1,
+     "label": "1-2 ครั้ง/วัน"
+    },
+    {
+     "value": 2,
+     "label": "3-4 ครั้ง/วัน"
+    },
+    {
+     "value": 3,
+     "label": "5 ครั้ง/วันขึ้นไป"
+    }
+   ]
+  },
+  {
+   "id": "snack",
+   "text": "กินขนมกรุบกรอบ/เบเกอรี่ระหว่างมื้อ",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่ดื่ม/ไม่กิน"
+    },
+    {
+     "value": 1,
+     "label": "1-2 ครั้ง/วัน"
+    },
+    {
+     "value": 2,
+     "label": "3-4 ครั้ง/วัน"
+    },
+    {
+     "value": 3,
+     "label": "5 ครั้ง/วันขึ้นไป"
+    }
+   ]
+  },
+  {
+   "id": "candy",
+   "text": "กินลูกอม",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่กิน"
+    },
+    {
+     "value": 1,
+     "label": "บางวัน"
+    },
+    {
+     "value": 2,
+     "label": "ทุกวัน"
+    }
+   ]
+  },
+  {
+   "id": "candy_n",
+   "text": "ลูกอม: กี่ครั้ง/วัน ครั้งละกี่เม็ด",
+   "type": "text",
+   "showIf": {
+    "q": "candy",
+    "eq": 2
+   }
+  },
+  {
+   "id": "add_sugar",
+   "text": "เติมน้ำตาลในอาหาร",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เติม"
+    },
+    {
+     "value": 1,
+     "label": "เติมบางครั้ง"
+    },
+    {
+     "value": 2,
+     "label": "เติมทุกครั้ง"
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "text": "เงินมาโรงเรียนต่อวัน",
+   "type": "number",
+   "unit": "บาท",
+   "min": 0
+  },
+  {
+   "id": "money_snack",
+   "text": "ใช้ซื้อขนม/เครื่องดื่มต่อวัน",
+   "type": "number",
+   "unit": "บาท",
+   "min": 0
+  },
+  {
+   "id": "smoke",
+   "text": "สูบบุหรี่/บุหรี่ไฟฟ้า",
+   "type": "single",
+   "section": "การรับบริการ",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคย"
+    },
+    {
+     "value": 1,
+     "label": "เคยลอง เลิกแล้ว"
+    },
+    {
+     "value": 2,
+     "label": "ยังสูบ"
+    }
+   ]
+  },
+  {
+   "id": "toothache",
+   "text": "12 เดือนนี้ เคยปวดฟัน",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคย"
+    },
+    {
+     "value": 1,
+     "label": "เคย"
+    }
+   ]
+  },
+  {
+   "id": "ache_days",
+   "text": "หยุดเรียนเพราะปวดฟัน",
+   "type": "number",
+   "unit": "วัน",
+   "min": 0,
+   "showIf": {
+    "q": "toothache",
+    "eq": 1
+   }
+  },
+  {
+   "id": "absent_dent",
+   "text": "12 เดือนนี้ เคยหยุดเรียนไปทำฟัน",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคย"
+    },
+    {
+     "value": 1,
+     "label": "เคย"
+    }
+   ]
+  },
+  {
+   "id": "absent_days",
+   "text": "หยุดเรียนไปทำฟัน",
+   "type": "number",
+   "unit": "วัน",
+   "min": 0,
+   "showIf": {
+    "q": "absent_dent",
+    "eq": 1
+   }
+  },
+  {
+   "id": "checkup",
+   "text": "12 เดือนนี้ เคยได้รับการตรวจฟัน",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคย"
+    },
+    {
+     "value": 1,
+     "label": "ครูตรวจ"
+    },
+    {
+     "value": 2,
+     "label": "หมอฟันตรวจ"
+    },
+    {
+     "value": 3,
+     "label": "ทั้งครูและหมอฟัน"
+    }
+   ]
+  },
+  {
+   "id": "treated",
+   "text": "12 เดือนนี้ เคยทำฟัน",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่เคย"
+    },
+    {
+     "value": 1,
+     "label": "เคย"
+    }
+   ]
+  },
+  {
+   "id": "treat_place",
+   "text": "ทำฟันที่ไหน",
+   "type": "multi",
+   "options": [
+    {
+     "value": 1,
+     "label": "หมอฟันมาที่โรงเรียน"
+    },
+    {
+     "value": 2,
+     "label": "รพ.สต."
+    },
+    {
+     "value": 3,
+     "label": "รพ.รัฐ"
+    },
+    {
+     "value": 4,
+     "label": "รพ.เอกชน/คลินิก"
+    }
+   ],
+   "showIf": {
+    "q": "treated",
+    "eq": 1
+   }
+  },
+  {
+   "id": "want_info",
+   "text": "ต้องการความรู้จากแหล่งใด",
+   "type": "multi",
+   "options": [
+    {
+     "value": 1,
+     "label": "สื่อออนไลน์"
+    },
+    {
+     "value": 2,
+     "label": "วิทยุ"
+    },
+    {
+     "value": 3,
+     "label": "เสียงตามสาย"
+    },
+    {
+     "value": 4,
+     "label": "โปสเตอร์/แผ่นพับ"
+    },
+    {
+     "value": 5,
+     "label": "โทรทัศน์"
+    },
+    {
+     "value": 6,
+     "label": "พ่อแม่/ญาติ"
+    },
+    {
+     "value": 7,
+     "label": "ครู"
+    },
+    {
+     "value": 8,
+     "label": "บุคลากรสาธารณสุข"
+    },
+    {
+     "value": 9,
+     "label": "อสม."
+    },
+    {
+     "value": 10,
+     "label": "เพื่อน"
+    },
+    {
+     "value": 11,
+     "label": "หนังสือ/วารสาร"
+    },
+    {
+     "value": 12,
+     "label": "อื่น ๆ"
+    }
+   ]
+  },
+  {
+   "id": "oidp_prob",
+   "text": "3 เดือนที่ผ่านมา มีปัญหาใดของปากและฟัน",
+   "type": "multi",
+   "section": "คุณภาพชีวิต (Child-OIDP: เด็ก 12 ปี)",
+   "options": [
+    {
+     "value": 1,
+     "label": "ปวด/เสียวฟัน"
+    },
+    {
+     "value": 2,
+     "label": "ฟันผุ"
+    },
+    {
+     "value": 3,
+     "label": "ฟันแท้หัก/บิ่น"
+    },
+    {
+     "value": 4,
+     "label": "ช่องว่างจากไม่มีฟันแท้"
+    },
+    {
+     "value": 5,
+     "label": "ฟันสีผิดปกติ"
+    },
+    {
+     "value": 6,
+     "label": "ฟันเล็ก/ใหญ่เกินไป"
+    },
+    {
+     "value": 7,
+     "label": "ฟันเรียงไม่ดี"
+    },
+    {
+     "value": 8,
+     "label": "เหงือกอักเสบ"
+    },
+    {
+     "value": 9,
+     "label": "หินปูน"
+    },
+    {
+     "value": 10,
+     "label": "กลิ่นปาก"
+    },
+    {
+     "value": 11,
+     "label": "แผลร้อนใน"
+    },
+    {
+     "value": 12,
+     "label": "แผลในปาก/ปากแตก"
+    },
+    {
+     "value": 13,
+     "label": "ช่องว่างจากฟันแท้ยังไม่ขึ้น"
+    },
+    {
+     "value": 14,
+     "label": "ฟันน้ำนมโยก/หลุด"
+    },
+    {
+     "value": 15,
+     "label": "ฟันกรามแท้กำลังขึ้น"
+    },
+    {
+     "value": 16,
+     "label": "วัสดุอุดแตก/ปวดหลังอุด"
+    },
+    {
+     "value": 17,
+     "label": "เครื่องมือจัดฟัน"
+    },
+    {
+     "value": 18,
+     "label": "ข้อต่อขากรรไกรผิดปกติ"
+    },
+    {
+     "value": 19,
+     "label": "การรักษาทางทันตกรรม"
+    },
+    {
+     "value": 20,
+     "label": "ไม่มีปัญหา"
+    }
+   ]
+  },
+  {
+   "id": "oidp1_sev",
+   "text": "การกินอาหาร: ปัญหารุนแรงแค่ไหน",
+   "type": "scale",
+   "min": 0,
+   "max": 3,
+   "minLabel": "ไม่มีผล",
+   "maxLabel": "มาก"
+  },
+  {
+   "id": "oidp1_freq",
+   "text": "การกินอาหาร: ความถี่",
+   "type": "scale",
+   "min": 1,
+   "max": 3,
+   "minLabel": "น้อย",
+   "maxLabel": "บ่อย",
+   "showIf": {
+    "q": "oidp1_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp1_cause",
+   "text": "การกินอาหาร: สาเหตุ (เลขข้อปัญหา)",
+   "type": "text",
+   "showIf": {
+    "q": "oidp1_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp2_sev",
+   "text": "การพูด: ปัญหารุนแรงแค่ไหน",
+   "type": "scale",
+   "min": 0,
+   "max": 3,
+   "minLabel": "ไม่มีผล",
+   "maxLabel": "มาก"
+  },
+  {
+   "id": "oidp2_freq",
+   "text": "การพูด: ความถี่",
+   "type": "scale",
+   "min": 1,
+   "max": 3,
+   "minLabel": "น้อย",
+   "maxLabel": "บ่อย",
+   "showIf": {
+    "q": "oidp2_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp2_cause",
+   "text": "การพูด: สาเหตุ (เลขข้อปัญหา)",
+   "type": "text",
+   "showIf": {
+    "q": "oidp2_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp3_sev",
+   "text": "การทำความสะอาดช่องปาก: ปัญหารุนแรงแค่ไหน",
+   "type": "scale",
+   "min": 0,
+   "max": 3,
+   "minLabel": "ไม่มีผล",
+   "maxLabel": "มาก"
+  },
+  {
+   "id": "oidp3_freq",
+   "text": "การทำความสะอาดช่องปาก: ความถี่",
+   "type": "scale",
+   "min": 1,
+   "max": 3,
+   "minLabel": "น้อย",
+   "maxLabel": "บ่อย",
+   "showIf": {
+    "q": "oidp3_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp3_cause",
+   "text": "การทำความสะอาดช่องปาก: สาเหตุ (เลขข้อปัญหา)",
+   "type": "text",
+   "showIf": {
+    "q": "oidp3_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp4_sev",
+   "text": "การพักผ่อน นอนหลับ: ปัญหารุนแรงแค่ไหน",
+   "type": "scale",
+   "min": 0,
+   "max": 3,
+   "minLabel": "ไม่มีผล",
+   "maxLabel": "มาก"
+  },
+  {
+   "id": "oidp4_freq",
+   "text": "การพักผ่อน นอนหลับ: ความถี่",
+   "type": "scale",
+   "min": 1,
+   "max": 3,
+   "minLabel": "น้อย",
+   "maxLabel": "บ่อย",
+   "showIf": {
+    "q": "oidp4_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp4_cause",
+   "text": "การพักผ่อน นอนหลับ: สาเหตุ (เลขข้อปัญหา)",
+   "type": "text",
+   "showIf": {
+    "q": "oidp4_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp5_sev",
+   "text": "การรักษาอารมณ์: ปัญหารุนแรงแค่ไหน",
+   "type": "scale",
+   "min": 0,
+   "max": 3,
+   "minLabel": "ไม่มีผล",
+   "maxLabel": "มาก"
+  },
+  {
+   "id": "oidp5_freq",
+   "text": "การรักษาอารมณ์: ความถี่",
+   "type": "scale",
+   "min": 1,
+   "max": 3,
+   "minLabel": "น้อย",
+   "maxLabel": "บ่อย",
+   "showIf": {
+    "q": "oidp5_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp5_cause",
+   "text": "การรักษาอารมณ์: สาเหตุ (เลขข้อปัญหา)",
+   "type": "text",
+   "showIf": {
+    "q": "oidp5_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp6_sev",
+   "text": "การยิ้ม หัวเราะ ให้เห็นฟัน: ปัญหารุนแรงแค่ไหน",
+   "type": "scale",
+   "min": 0,
+   "max": 3,
+   "minLabel": "ไม่มีผล",
+   "maxLabel": "มาก"
+  },
+  {
+   "id": "oidp6_freq",
+   "text": "การยิ้ม หัวเราะ ให้เห็นฟัน: ความถี่",
+   "type": "scale",
+   "min": 1,
+   "max": 3,
+   "minLabel": "น้อย",
+   "maxLabel": "บ่อย",
+   "showIf": {
+    "q": "oidp6_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp6_cause",
+   "text": "การยิ้ม หัวเราะ ให้เห็นฟัน: สาเหตุ (เลขข้อปัญหา)",
+   "type": "text",
+   "showIf": {
+    "q": "oidp6_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp7_sev",
+   "text": "การเรียน: ปัญหารุนแรงแค่ไหน",
+   "type": "scale",
+   "min": 0,
+   "max": 3,
+   "minLabel": "ไม่มีผล",
+   "maxLabel": "มาก"
+  },
+  {
+   "id": "oidp7_freq",
+   "text": "การเรียน: ความถี่",
+   "type": "scale",
+   "min": 1,
+   "max": 3,
+   "minLabel": "น้อย",
+   "maxLabel": "บ่อย",
+   "showIf": {
+    "q": "oidp7_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp7_cause",
+   "text": "การเรียน: สาเหตุ (เลขข้อปัญหา)",
+   "type": "text",
+   "showIf": {
+    "q": "oidp7_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp8_sev",
+   "text": "การออกไปพบผู้คน: ปัญหารุนแรงแค่ไหน",
+   "type": "scale",
+   "min": 0,
+   "max": 3,
+   "minLabel": "ไม่มีผล",
+   "maxLabel": "มาก"
+  },
+  {
+   "id": "oidp8_freq",
+   "text": "การออกไปพบผู้คน: ความถี่",
+   "type": "scale",
+   "min": 1,
+   "max": 3,
+   "minLabel": "น้อย",
+   "maxLabel": "บ่อย",
+   "showIf": {
+    "q": "oidp8_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp8_cause",
+   "text": "การออกไปพบผู้คน: สาเหตุ (เลขข้อปัญหา)",
+   "type": "text",
+   "showIf": {
+    "q": "oidp8_sev",
+    "in": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "oidp_global",
+   "text": "โดยรวมปัญหาในช่องปากรุนแรงแค่ไหน",
+   "type": "scale",
+   "min": 0,
+   "max": 3
+  },
+  {
+   "id": "oidp_want",
+   "text": "ตอนนี้อยากรักษา/แก้ไขอะไรในช่องปาก",
+   "type": "single",
+   "options": [
+    {
+     "value": 0,
+     "label": "ไม่"
+    },
+    {
+     "value": 1,
+     "label": "ใช่"
+    }
+   ]
+  }
+ ]
+}
