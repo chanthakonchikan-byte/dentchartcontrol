@@ -194,7 +194,7 @@ function draw(){const v=$('view').value;document.querySelectorAll('[data-view]')
   $('chart').innerHTML=rows().map((a,i)=>jaw(a,i==1)).join('');
   $('chart').querySelectorAll('[data-n]').forEach(g=>g.onclick=g.onkeydown=e=>{if(e.type=='keydown'&&e.key!='Enter')return;choose(+g.dataset.n)});panel();summary()}
 function choose(n){sel=n;draw();films();const g=$('chart').querySelector(`[data-n="${n}"]`);if(g&&innerWidth<900)scrollBy({top:g.closest('svg').getBoundingClientRect().top-70,behavior:'smooth'})}
-const order=()=>{const o=rows().flat(2);if($('view').value=='m')return o;return o.flatMap(n=>{const q=pairOf(n);return q&&hasPair(n)?[n,q]:[n]})};
+const order=()=>{const o=rows().flatMap((arcs,j)=>arcs.flatMap(a=>j?[...a].reverse():a));if($('view').value=='m')return o;return o.flatMap(n=>{const q=pairOf(n);return q&&hasPair(n)?[n,q]:[n]})};
 function step(d){const o=order();choose(o[(o.indexOf(sel)+d+o.length)%o.length])}
 function set(n,c){(past[n]??=[]).push(teeth[n]);if(c)teeth[n]=c;else delete teeth[n]}
 let showCodes=(()=>{try{return localStorage.getItem('dc_codes')=='1'}catch{return false}})(),mode='exam',armStar=false,lastApplied=null;
