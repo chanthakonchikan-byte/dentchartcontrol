@@ -282,7 +282,7 @@ let pend=null,multi=null,drag=null,noClick=0;
 function applyPlan(plan){const h=[];plan.forEach((i,n)=>{const x=CODES[i],c={code:isP(n)?x[0]:x[1],i};h.push({n,prev:teeth[n],now:c});set(n,c)});
   bulkHist.push(h);if(bulkHist.length>20)bulkHist.shift();const vis=new Set(order());if([...plan.keys()].some(n=>!vis.has(n)))$('view').value='m';lastApplied=null}
 function pickTx(n,k){setDet(n,d=>{const had=d.tx.includes(k);d.tx=d.tx.filter(t=>t!='restore'&&t!='prr');if(!had){d.tx.push(k);d.dx=1}});if(pend==n){pend=null;advance(n)}}
-function togXray(n){setDet(n,d=>{d.tx=d.tx.includes('xray')?d.tx.filter(t=>t!='xray'):[...d.tx,'xray']})}
+function togXray(n){const ask=pend==n;setDet(n,d=>{d.tx=ask?(d.tx.includes('xray')?d.tx:[...d.tx,'xray']):d.tx.includes('xray')?d.tx.filter(t=>t!='xray'):[...d.tx,'xray']});if(ask){pend=null;advance(n)}}
 function renderPlanPick(){const b=$('pplan');if(!b)return;const c=teeth[sel],dec=mode=='exam'&&c&&(c.i==3||c.i==4)&&!multi;b.hidden=!dec;b.classList.toggle('ask',!!dec&&pend==sel);b.replaceChildren();if(!dec)return;
   b.append(mk('span','pp-l',pend==sel?`ซี่ ${sel} ${c.i==4?'อุดแล้วมีผุ':'ผุ'} เลือกการรักษา`:'การรักษา'));
   [['restore','อุดฟัน','U'],['prr','PRR','R'],['xray','เอกซเรย์','X']].forEach(([k,t,h])=>{const x=mk('button','chip pp'+(det[sel]?.tx.includes(k)?' on':''),t);x.type='button';x.setAttribute('aria-pressed',!!det[sel]?.tx.includes(k));x.append(' ',mk('kbd','',h));x.onclick=()=>k=='xray'?togXray(sel):pickTx(sel,k);b.append(x)});
@@ -398,7 +398,7 @@ function draw(){const v=$('view').value;document.querySelectorAll('[data-view]')
   $('chart').innerHTML=rows().map((a,i)=>jaw(a,i==1)).join('');
   $('chart').querySelectorAll('[data-n]').forEach(g=>g.onclick=g.onkeydown=e=>{if(e.type=='keydown'&&e.key!='Enter')return;if(Date.now()<noClick)return;choose(+g.dataset.n)});panel();summary()}
 function choose(n){if(multi&&!multi.includes(n))multi=null;if(pend!=n)pend=null;sel=n;draw();films();const g=$('chart').querySelector(`[data-n="${n}"]`);if(g&&innerWidth<900)scrollBy({top:g.closest('svg').getBoundingClientRect().top-70,behavior:'smooth'})}
-const order=()=>{const o=rows().flatMap((arcs,j)=>arcs.flatMap(a=>j?[...a].reverse():a));if($('view').value=='m')return o;return o.flatMap(n=>{const q=pairOf(n);return q&&hasPair(n)?[n,q]:[n]})};
+const order=()=>{const o=rows().flatMap((arcs,j)=>arcs.flatMap(a=>j?[...a].reverse():a));if($('view').value=='m')return[...ARCH.P[0],...[...ARCH.P[1]].reverse(),...ARCH.D[0],...[...ARCH.D[1]].reverse()];return o.flatMap(n=>{const q=pairOf(n);return q&&hasPair(n)?[n,q]:[n]})};
 function step(d){const o=order();choose(o[(o.indexOf(sel)+d+o.length)%o.length])}
 function set(n,c){(past[n]??=[]).push(teeth[n]);if(c)teeth[n]=c;else delete teeth[n];autoTx(n)}
 const isWide=()=>!!(window.matchMedia&&matchMedia('(min-width:901px)').matches);
