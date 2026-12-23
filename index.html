@@ -88,6 +88,19 @@ html{-webkit-text-size-adjust:100%}
 .slip h4{margin:0 0 .8mm;font-size:1.2em;line-height:1;font-weight:700;text-align:center;color:#000}.slip p{margin:0 0 .4mm}.slip svg{display:block;width:100%;height:auto;margin:.8mm auto}.slip .key{font-size:.75em;text-align:center}
 @media print{@page{size:A4;margin:0}html,body{margin:0!important;padding:0!important;background:#fff!important}body.printing>*{display:none!important}body.printing>#printroot{display:block!important}#printroot .sheet{margin:0;box-shadow:none;break-after:page;height:296.8mm;grid-template-rows:repeat(4,74.2mm)}#printroot .sheet:last-child{break-after:auto}}
 #printroot{display:none}
+#codes .btn>.cl{flex:1}#codes .cc{font-size:1.05rem}
+@media(min-width:901px){
+ #exam:not([hidden]){display:grid;grid-template-columns:212px minmax(0,1fr);column-gap:14px;align-items:start}
+ #exam>section{grid-column:1/-1}
+ #exam>section:first-child{grid-column:2;grid-row:1}
+ #exam>#codes{grid-column:1;grid-row:1;position:sticky;top:84px;bottom:auto;align-self:start;margin:0;padding:10px;max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--sh-hover);border-radius:18px}
+ #codes .sh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#codes .sh>span,#codes .sh>div{order:1}#codes .sh>div{flex:1;min-width:0}#codes .sh>.btn{order:2;flex:1 1 28%;min-width:0;min-height:42px;padding:4px}
+ #codes .g{grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+ #codes .g .btn{min-height:50px;padding:6px 8px;gap:6px}#codes .g .btn .cl,#codes .g .btn kbd{display:none}#codes .g .btn .ci{height:22px;max-width:28px}#codes .g .btn .sw{width:14px;height:14px}
+ #codes #tools .btn{font-size:.85rem;min-height:44px}#codes .sh2 .btn{flex:1 1 100%;white-space:normal;text-align:left}
+ #codes .em{flex-direction:column;text-align:center;padding:14px 4px;font-size:.9rem}#codes .em img{height:86px}
+ #codes .chips{gap:6px}#codes .chip{padding:6px 10px;font-size:.85rem;min-height:40px}
+}
 </style></head><body>
 <div id="login-screen"><div class="login-wrapper"><div class="login-left"><h2>Dental Outreach</h2><h4>ตรวจสุขภาพช่องปาก ออกหน่วย</h4><p>ส่งตรวจ บันทึกบนผังฟัน และส่งต่อ</p><img class="login-mascot" src="assets/mascot-wave.png" alt="" width="267" height="256"></div>
 <div class="login-right"><h3>เข้าสู่ระบบ</h3><div class="field"><label>อีเมล<input id="email" type="email" autocomplete="username"></label></div><div class="field"><label>รหัสผ่าน<input id="pw" type="password" autocomplete="current-password"></label></div><button id="in" class="btn primary">เข้าสู่ระบบ</button></div></div></div>
@@ -378,18 +391,20 @@ function choose(n){if(multi&&!multi.includes(n))multi=null;if(pend!=n)pend=null;
 const order=()=>{const o=rows().flatMap((arcs,j)=>arcs.flatMap(a=>j?[...a].reverse():a));if($('view').value=='m')return o;return o.flatMap(n=>{const q=pairOf(n);return q&&hasPair(n)?[n,q]:[n]})};
 function step(d){const o=order();choose(o[(o.indexOf(sel)+d+o.length)%o.length])}
 function set(n,c){(past[n]??=[]).push(teeth[n]);if(c)teeth[n]=c;else delete teeth[n];autoTx(n)}
-let showCodes=(()=>{try{const v=localStorage.getItem('dc_codes');return v==null?matchMedia('(pointer:coarse)').matches:v=='1'}catch{return false}})(),mode='exam',armStar=false,lastApplied=null;
+const isWide=()=>!!(window.matchMedia&&matchMedia('(min-width:901px)').matches);
+let showCodes=(()=>{try{const v=localStorage.getItem('dc_codes');return v==null?(isWide()||matchMedia('(pointer:coarse)').matches):v=='1'}catch{return false}})(),mode='exam',armStar=false,lastApplied=null;
 const MAIN=[0,3,13,4,5,6,10];
 function setCodes(v){showCodes=v;try{localStorage.setItem('dc_codes',v?'1':'0')}catch{}syncOpen()}
 function syncOpen(){const cw=$('cwrap');if(!cw)return;const cb=$('cb'),db=$('db'),dt=$('dt');cw.hidden=!showCodes||mode!='exam';
   if(cb){cb.textContent=showCodes?'ซ่อนรหัส ▴':'แสดงรหัส ▾';cb.setAttribute('aria-expanded',showCodes)}
   if(db){const d=det[sel]||{},c=(d.s?.length||0)+(d.fl?1:0)+(d.tx?.length||0);db.textContent=(dt.hidden?'ตำแหน่ง / ตกกระ / แผน':'ปิดรายละเอียด')+(c?` (${c})`:'')+(dt.hidden?' ▾':' ▴');db.setAttribute('aria-expanded',!dt.hidden)}
   $('codes').classList.toggle('open',(showCodes&&mode=='exam')||!dt.hidden||mode=='plan')}
-function panel(){const p=$('codes');p.hidden=!sel;if(!sel){p.dataset.n='';return}
+function panel(){const p=$('codes'),wide=isWide();p.hidden=!sel&&!wide;
+  if(!sel){if(wide){if(p.dataset.n!='none'){p.dataset.n='none';p.replaceChildren(em('mascot-mirror','แตะซี่ฟันบนผังเพื่อเริ่มตรวจ'))}}else p.dataset.n='';return}
   const key=sel+'|'+mode;
   if(p.dataset.n!=key){p.dataset.n=key;const q=Math.floor(sel/10)%4,pn=pairOf(sel),exam=mode=='exam';
     p.innerHTML=`<div class="sh"><span id="pic"></span><div><h2>ซี่ ${sel}</h2><small>ฟัน${type(sel)} ${q==1||q==2?'บน':'ล่าง'}${q==1||q==0?'ขวา':'ซ้าย'}${exam?'':' · แผนรักษา'}</small></div><button class="btn" id="prev" aria-label="ซี่ก่อนหน้า">◀</button><button class="btn" id="next" aria-label="ซี่ถัดไป">▶</button><button class="btn" id="close" aria-label="ปิด">✕</button></div><div class="sh2" id="sh2"></div><div id="pplan" class="pplan" hidden></div><div id="msel" class="pplan ask" hidden></div><div id="cwrap" hidden><div class="g" id="main"></div><div class="g" id="tools"></div><details><summary>รหัสอื่น</summary><div class="g" id="more"></div></details></div><div id="dt" hidden><div id="dtbox"></div></div><div id="planbox"></div><div id="films" class="films"></div>`;
-    const mkb=(i,box)=>{const x=CODES[i],n=sel,c=isP(n)?x[0]:x[1],b=document.createElement('button');b.className='btn';b.innerHTML=`<span class="sw" style="background:${x[3]}"></span>${ICO[i]?`<img class="ci" src="assets/${ICO[i]}.png" alt="">`:''}<span>${c} ${x[2]}</span>${kb(i)?`<kbd>${kb(i)}</kbd>`:''}`;b.title=x[4]||x[2];b.onclick=()=>apply(n,i);$(box).append(b)};
+    const mkb=(i,box)=>{const x=CODES[i],n=sel,c=isP(n)?x[0]:x[1],b=document.createElement('button');b.className='btn';b.innerHTML=`<span class="sw" style="background:${x[3]}"></span>${ICO[i]?`<img class="ci" src="assets/${ICO[i]}.png" alt="">`:''}<b class="cc">${c}</b><span class="cl"> ${x[2]}</span>${kb(i)?`<kbd>${kb(i)}</kbd>`:''}`;b.title=x[4]||x[2];b.onclick=()=>apply(n,i);$(box).append(b)};
     const add2=(id,t,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.id=id;b.textContent=t;b.onclick=fn;$('sh2').append(b);return b};
     if(exam){MAIN.forEach(i=>mkb(i,'main'));CODES.forEach((x,i)=>{if(!MAIN.includes(i))mkb(i,'more')});
       const add=(t,fn)=>{const b=document.createElement('button');b.className='btn';b.textContent=t;b.onclick=fn;$('tools').append(b)};
@@ -466,7 +481,7 @@ $('save').onclick=async()=>{if(!$('ses').value)return say('เลือกรอ
     await pick();stats()}finally{$('save').disabled=false}};
 $('fill').onclick=fillSound;$('q').oninput=search;$('send').onclick=()=>$('pt').value?enqueue($('pt').value):say('เลือกผู้รับบริการก่อน');document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{$('view').value=b.dataset.view;sel=null;draw()});document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>go(e.dataset.go));go('home');$('view').onchange=draw;$('ses').onchange=()=>{slips=[];$('slippick').textContent='';drawSlips();stats()};$('find').oninput=findChart;$('find').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){e.preventDefault();findFirst?.()}};$('png').onclick=exportPng;$('slipmk').onclick=makeSlips;$('slippr').onclick=printSlips;$('apd').oninput=$('apw').oninput=$('apfill').onchange=drawSlips;$('csv').onclick=csv;
 $('hist').onchange=()=>load(exams.find(e=>e.id==$('hist').value));
-$('intvband').onchange=()=>showForm($('intvband').value);$('csv2').onclick=csvInterview;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$('codes').dataset.n='';draw()});buildKeys();document.addEventListener('keydown',onKey);
+$('intvband').onchange=()=>showForm($('intvband').value);$('csv2').onclick=csvInterview;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$('codes').dataset.n='';draw()});try{matchMedia('(min-width:901px)').addEventListener('change',()=>{$('codes').dataset.n='';draw()})}catch{}buildKeys();document.addEventListener('keydown',onKey);
 $('bulk').oninput=()=>{const q=runBulk($('bulk').value,true),m=$('bulkmsg');m.textContent=q.msg||'';m.className='nb'+(q.err?' bad':'')};$('bulk').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){e.preventDefault();bulkGo($('bulk').value)}};$('bgo').onclick=()=>bulkGo($('bulk').value);$('bundo').onclick=bulkUndo;initDrag();
 const net=()=>$('net').textContent=navigator.onLine?'ออนไลน์':'ออฟไลน์ (บันทึกไม่ได้)';ononline=onoffline=net;net();start();
 </script></body></html>
