@@ -192,7 +192,7 @@ function onKey(e){if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;const 
   if(k=='ArrowRight'||(!onBtn&&(k=='Enter'||k=='Space'||k=='NumpadEnter'))){if(sel||order().length){if(!sel)choose(order()[0]);else step(1);e.preventDefault()}return}
   if(k=='ArrowLeft'||k=='Backspace'){if(sel){step(-1);e.preventDefault()}return}
   if(k=='Delete'){if(sel){set(sel);draw();e.preventDefault()}return}
-  if(mode=='plan')return;if(pend&&sel==pend&&(k=='KeyU'||k=='KeyR')){pickTx(sel,k=='KeyU'?'restore':'prr');e.preventDefault();return}let i=-1;if(m)i=CODES.findIndex(x=>x[0]==m[1]);else if(l){const c=l[1];i=CODES.findIndex(x=>x[0]==c);if(i<0)i=CODES.findIndex(x=>x[1]==c)}
+  if(mode=='plan')return;if(pend&&sel==pend&&(k=='KeyU'||k=='KeyR'||k=='KeyX')){k=='KeyX'?togXray(sel):pickTx(sel,k=='KeyU'?'restore':'prr');e.preventDefault();return}let i=-1;if(m)i=CODES.findIndex(x=>x[0]==m[1]);else if(l){const c=l[1];i=CODES.findIndex(x=>x[0]==c);if(i<0)i=CODES.findIndex(x=>x[1]==c)}
   if(i<0)return;const o=order();if(pend&&sel==pend){const nx=o[o.indexOf(sel)+1];pend=null;if(nx&&$('auto').checked)choose(nx)}if(!sel)choose(o.find(n=>!teeth[n])??o[0]);apply(sel,i);e.preventDefault()}
 let intvTk=0,intvAns={},ifm=null;const fcache={};
 async function getForm(id){if(fcache[id])return fcache[id];try{const r=await fetch(`interviews/${id}.json`,{cache:'no-cache'});if(!r.ok)return null;const j=await r.json();return Array.isArray(j.questions)?(fcache[id]=j):null}catch{return null}}
@@ -282,9 +282,10 @@ let pend=null,multi=null,drag=null,noClick=0;
 function applyPlan(plan){const h=[];plan.forEach((i,n)=>{const x=CODES[i],c={code:isP(n)?x[0]:x[1],i};h.push({n,prev:teeth[n],now:c});set(n,c)});
   bulkHist.push(h);if(bulkHist.length>20)bulkHist.shift();const vis=new Set(order());if([...plan.keys()].some(n=>!vis.has(n)))$('view').value='m';lastApplied=null}
 function pickTx(n,k){setDet(n,d=>{const had=d.tx.includes(k);d.tx=d.tx.filter(t=>t!='restore'&&t!='prr');if(!had){d.tx.push(k);d.dx=1}});if(pend==n){pend=null;advance(n)}}
+function togXray(n){setDet(n,d=>{d.tx=d.tx.includes('xray')?d.tx.filter(t=>t!='xray'):[...d.tx,'xray']})}
 function renderPlanPick(){const b=$('pplan');if(!b)return;const c=teeth[sel],dec=mode=='exam'&&c&&(c.i==3||c.i==4)&&!multi;b.hidden=!dec;b.classList.toggle('ask',!!dec&&pend==sel);b.replaceChildren();if(!dec)return;
   b.append(mk('span','pp-l',pend==sel?`ซี่ ${sel} ${c.i==4?'อุดแล้วมีผุ':'ผุ'} เลือกการรักษา`:'การรักษา'));
-  [['restore','อุดฟัน','U'],['prr','PRR','R']].forEach(([k,t,h])=>{const x=mk('button','chip pp'+(det[sel]?.tx.includes(k)?' on':''),t);x.type='button';x.setAttribute('aria-pressed',!!det[sel]?.tx.includes(k));x.append(' ',mk('kbd','',h));x.onclick=()=>pickTx(sel,k);b.append(x)});
+  [['restore','อุดฟัน','U'],['prr','PRR','R'],['xray','เอกซเรย์','X']].forEach(([k,t,h])=>{const x=mk('button','chip pp'+(det[sel]?.tx.includes(k)?' on':''),t);x.type='button';x.setAttribute('aria-pressed',!!det[sel]?.tx.includes(k));x.append(' ',mk('kbd','',h));x.onclick=()=>k=='xray'?togXray(sel):pickTx(sel,k);b.append(x)});
   if(pend==sel){const x=mk('button','btn','ข้าม');x.type='button';x.onclick=()=>{pend=null;advance(sel)};b.append(x)}}
 function renderMsel(){const b=$('msel');if(!b)return;const on=!!multi&&multi.includes(sel);b.hidden=!on;b.replaceChildren();if(!on)return;
   b.append(mk('span','pp-l',`เลือก ${multi.length} ซี่ (${multi[0]}–${multi[multi.length-1]}) เลือกรหัสเพื่อลงทั้งหมด`));const x=mk('button','btn','ยกเลิก');x.type='button';x.onclick=()=>{multi=null;draw()};b.append(x)}
