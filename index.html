@@ -90,10 +90,6 @@ html{-webkit-text-size-adjust:100%}
 #printroot{display:none}
 #codes .btn>.cl{flex:1}#codes .cc{font-size:1.05rem}
 @media(min-width:901px){
- #exam:not([hidden]){display:grid;grid-template-columns:212px minmax(0,1fr);column-gap:14px;align-items:start}
- #exam>section{grid-column:1/-1}
- #exam>section:first-child{grid-column:2;grid-row:1}
- #exam>#codes{grid-column:1;grid-row:1;position:sticky;top:84px;bottom:auto;align-self:start;margin:0;padding:10px;max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--sh-hover);border-radius:18px}
  #codes .sh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#codes .sh>span,#codes .sh>div{order:1}#codes .sh>div{flex:1;min-width:0}#codes .sh>.btn{order:2;flex:1 1 28%;min-width:0;min-height:42px;padding:4px}
  #codes .g{grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
  #codes .g .btn{min-height:50px;padding:6px 8px;gap:6px}#codes .g .btn .cl,#codes .g .btn kbd{display:none}#codes .g .btn .ci{height:22px;max-width:28px}#codes .g .btn .sw{width:14px;height:14px}
@@ -102,13 +98,23 @@ html{-webkit-text-size-adjust:100%}
  #codes .chips{gap:6px}#codes .chip{padding:6px 10px;font-size:.85rem;min-height:40px}
 }
 
-#dockt{display:none;min-height:40px;padding:6px 14px;font-size:.9rem}.dockhide{width:100%;min-height:38px;margin-bottom:8px;font-size:.85rem;justify-content:center}
-@media(min-width:901px){#dockt{display:inline-flex}#exam.dock-off:not([hidden]){grid-template-columns:minmax(0,1fr)}#exam.dock-off>section:first-child{grid-column:1}}
+#dockt{display:none;min-height:40px;padding:6px 14px;font-size:.9rem}.dockbar{display:flex;gap:6px;align-items:center;margin-bottom:8px}.dockgrip{flex:1;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;text-align:center;padding:9px 6px;border:1px dashed #b6c3d8;border-radius:10px;color:var(--mut);font-size:.85rem;background:#f6f8fd}
+.drag .dockgrip{cursor:grabbing;background:var(--brand-soft)}.dockhide{width:44px;min-height:40px;padding:0;justify-content:center;flex:none}#sidet{display:none;align-items:center;justify-content:center}
+@media(max-width:900px){.dockbar{display:none}}
+@media(min-width:901px){#dockt,#sidet{display:inline-flex}}
+@media(min-width:901px){
+ #exam>#codes{position:fixed;left:calc(var(--side) + 10px);top:84px;bottom:auto;width:200px;z-index:62;margin:0;padding:10px;max-height:calc(100vh - 100px);overflow:auto;box-shadow:0 14px 40px rgba(11,42,91,.30);border-radius:18px}
+ #exam>#codes.drag{box-shadow:0 20px 50px rgba(11,42,91,.42);opacity:.96}
+ body.side-off #exam>#codes{left:12px}
+ .sidebar{transition:transform .2s ease}.main{transition:margin-left .2s ease}
+ body.side-off .sidebar{transform:translateX(-102%);box-shadow:none}body.side-off .main{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.sidebar,.main{transition:none}}
 </style></head><body>
 <div id="login-screen"><div class="login-wrapper"><div class="login-left"><h2>Dental Outreach</h2><h4>ตรวจสุขภาพช่องปาก ออกหน่วย</h4><p>ส่งตรวจ บันทึกบนผังฟัน และส่งต่อ</p><img class="login-mascot" src="assets/mascot-wave.png" alt="" width="267" height="256"></div>
 <div class="login-right"><h3>เข้าสู่ระบบ</h3><div class="field"><label>อีเมล<input id="email" type="email" autocomplete="username"></label></div><div class="field"><label>รหัสผ่าน<input id="pw" type="password" autocomplete="current-password"></label></div><button id="in" class="btn primary">เข้าสู่ระบบ</button></div></div></div>
 <div id="app" hidden><aside class="sidebar"><div class="sidebar-header"><div class="brand"><span class="icon-box brand-img"><img src="assets/tooth-healthy.png" alt=""></span><div class="brand-word">DENTAL<small>ออกหน่วย</small></div></div></div><nav><button class="nav-item" data-go="home"><img class="ni" src="assets/icon-clipboard.png" alt=""><span>คิววันนี้</span></button><button class="nav-item" data-go="reg"><img class="ni" src="assets/icon-idcard.png" alt=""><span>ส่งตรวจ</span></button><button class="nav-item" data-go="chart"><img class="ni" src="assets/icon-arch.png" alt=""><span>ตรวจฟัน</span></button><button class="nav-item" data-go="rep"><img class="ni" src="assets/icon-calendar.png" alt=""><span>รายงาน</span></button></nav><div style="flex:1"></div><div class="sidebar-foot"><div class="user-mini"><span class="avatar"><i class="fa-solid fa-user-doctor"></i></span><span id="who"></span></div></div></aside>
-<div class="main"><header class="topbar"><div class="tb-left"><select id="ses" class="compact" aria-label="รอบออกหน่วย"></select></div><div class="tb-right"><span id="net" class="badge"></span><button id="out" class="icon-btn" aria-label="ออกจากระบบ"><i class="fa-solid fa-right-from-bracket"></i></button></div></header>
+<div class="main"><header class="topbar"><div class="tb-left"><button type="button" id="sidet" class="icon-btn" aria-label="ซ่อน/แสดงเมนูด้านซ้าย" title="ซ่อน/แสดงเมนูด้านซ้าย"><i class="fa-solid fa-bars"></i></button><select id="ses" class="compact" aria-label="รอบออกหน่วย"></select></div><div class="tb-right"><span id="net" class="badge"></span><button id="out" class="icon-btn" aria-label="ออกจากระบบ"><i class="fa-solid fa-right-from-bracket"></i></button></div></header>
 <main class="view">
 <div class="v" id="v-home"><div class="hero"><img class="hero-mascot" src="assets/mascot-clipboard.png" alt=""><h1>คิวตรวจของรอบนี้</h1><p>เลือกรอบออกหน่วยที่แถบด้านบน แล้วกด “ตรวจ” ที่ชื่อผู้รับบริการ</p><div class="hero-tools"><button class="btn" data-go="reg"><i class="fa-solid fa-user-plus"></i>ส่งตรวจ</button></div></div><div class="cards" id="stats"></div><section class="card table-card"><div class="scroll"><table class="table" id="queue"></table></div></section><section class="card"><details><summary>เริ่มออกหน่วยใหม่</summary><div class="g" id="sf"><div class="field"><label>ชื่อหน่วยออกตรวจ *<input name="name" ></label></div><div class="field"><label>วันที่ออกตรวจ *<input name="visit_date" data-date inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)"></label></div><div class="field"><label>สถานที่ *<input name="place" ></label></div><div class="field"><label>โรงเรียน / รพ.สต.<input name="org" ></label></div><div class="field"><label>ผู้รับผิดชอบ<input name="owner" ></label></div><div class="field"><label>ทันตบุคลากร<input name="staff" ></label></div><div class="field"><label>หมายเหตุ<input name="note" ></label></div><button id="addS" class="btn primary">บันทึกรอบ</button></div></details></section></div>
 <div class="v" id="v-reg" hidden><div class="page-head"><div><h1>ส่งตรวจ</h1><p>ค้นหาคนเดิมก่อน ถ้าไม่พบจึงลงทะเบียนใหม่</p></div></div><section class="card"><h2>ผู้รับบริการเดิม</h2><div class="g"><div class="field"><label>ค้นหาชื่อหรือ HN<input id="q" type="search"></label></div><div class="field"><label>ผลการค้นหา<select id="pt"></select></label></div><button id="send" class="btn primary">ส่งตรวจ</button></div></section><section class="card"><h2>ลงทะเบียนใหม่</h2><div class="g" id="pf"><div class="field"><label>HN (ถ้ามี)<input name="hn" ></label></div><div class="field"><label>ชื่อ-นามสกุล *<input name="full_name" ></label></div><div class="field"><label>วันเกิด *<input name="birth_date" data-date inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)"></label></div><div class="field"><label>เบอร์โทร<input name="phone" type="tel"></label></div><div class="field"><label>โรงเรียน / ชั้น<input name="school" ></label></div><div class="field"><label>ผู้ปกครอง (กรณีเด็ก)<input name="guardian" ></label></div><div class="field"><label>เพศ<select name="sex"><option>ชาย</option><option>หญิง</option></select></label></div><label class="check"><input name="consent" type="checkbox"> ได้รับความยินยอมแล้ว</label><button id="addP" class="btn primary">ลงทะเบียนและส่งตรวจ</button></div></section></div>
@@ -398,7 +404,15 @@ const isWide=()=>!!(window.matchMedia&&matchMedia('(min-width:901px)').matches);
 let dockOff=(()=>{try{return localStorage.getItem('dc_dock')=='0'}catch{return false}})();
 function applyDock(){const off=dockOff&&isWide();$('exam').classList.toggle('dock-off',off);const t=$('dockt');if(t){t.textContent=off?'\u25b6 แสดงแผงรหัส':'\u25c0 ซ่อนแผงรหัส';t.setAttribute('aria-pressed',off)}}
 function setDock(v){dockOff=!v;try{localStorage.setItem('dc_dock',v?'1':'0')}catch{}$('codes').dataset.n='';draw()}
-const mkHide=()=>{const b=mk('button','btn dockhide','\u25c0 ซ่อนแผง');b.type='button';b.onclick=()=>setDock(false);return b};
+const mkHide=()=>{const d=mk('div','dockbar'),g=mk('span','dockgrip','\u283f ลากเพื่อย้าย');g.title='ลากเพื่อย้ายแผง (ดับเบิลคลิกเพื่อคืนตำแหน่ง)';const b=mk('button','btn dockhide','\u25c0');b.type='button';b.title='ซ่อนแผงรหัส';b.setAttribute('aria-label','ซ่อนแผงรหัส');b.onclick=()=>setDock(false);d.append(g,b);return d};
+let dockPos=(()=>{try{return JSON.parse(localStorage.getItem('dc_dockpos')||'null')}catch{return null}})();
+const dockCss=p=>['left','top','bottom','maxHeight'].forEach(k=>p.style[k]='');
+function placeDock(x,y,save){const p=$('codes');if(!p||!isWide())return;const w=p.offsetWidth||200;x=Math.min(Math.max(0,x),Math.max(0,innerWidth-w));y=Math.min(Math.max(0,y),Math.max(0,innerHeight-80));p.style.left=x+'px';p.style.top=y+'px';p.style.bottom='auto';p.style.maxHeight=Math.max(160,innerHeight-y-12)+'px';dockPos={x,y};if(save)try{localStorage.setItem('dc_dockpos',JSON.stringify(dockPos))}catch{}}
+function resetDock(){dockPos=null;try{localStorage.removeItem('dc_dockpos')}catch{}dockCss($('codes'))}
+function syncDockPos(){const p=$('codes');if(!isWide()||!dockPos)return dockCss(p);placeDock(dockPos.x,dockPos.y)}
+function initDockDrag(){const p=$('codes');p.addEventListener('pointerdown',e=>{const g=e.target.closest?.('.dockgrip');if(!g||!isWide())return;e.preventDefault();const r=p.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;try{g.setPointerCapture(e.pointerId)}catch{}p.classList.add('drag');
+  const mv=ev=>placeDock(ev.clientX-dx,ev.clientY-dy,false),up=()=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);p.classList.remove('drag');if(dockPos)placeDock(dockPos.x,dockPos.y,true)};g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)});
+  p.addEventListener('dblclick',e=>{if(e.target.closest?.('.dockgrip'))resetDock()})}
 let showCodes=(()=>{try{const v=localStorage.getItem('dc_codes');return v==null?(isWide()||matchMedia('(pointer:coarse)').matches):v=='1'}catch{return false}})(),mode='exam',armStar=false,lastApplied=null;
 const MAIN=[0,3,13,4,5,6,10];
 function setCodes(v){showCodes=v;try{localStorage.setItem('dc_codes',v?'1':'0')}catch{}syncOpen()}
@@ -406,7 +420,7 @@ function syncOpen(){const cw=$('cwrap');if(!cw)return;const cb=$('cb'),db=$('db'
   if(cb){cb.textContent=showCodes?'ซ่อนรหัส ▴':'แสดงรหัส ▾';cb.setAttribute('aria-expanded',showCodes)}
   if(db){const d=det[sel]||{},c=(d.s?.length||0)+(d.fl?1:0)+(d.tx?.length||0);db.textContent=(dt.hidden?'ตำแหน่ง / ตกกระ / แผน':'ปิดรายละเอียด')+(c?` (${c})`:'')+(dt.hidden?' ▾':' ▴');db.setAttribute('aria-expanded',!dt.hidden)}
   $('codes').classList.toggle('open',(showCodes&&mode=='exam')||!dt.hidden||mode=='plan')}
-function panel(){const p=$('codes'),wide=isWide();applyDock();if(wide&&dockOff){p.hidden=true;p.dataset.n='';return}p.hidden=!sel&&!wide;
+function panel(){const p=$('codes'),wide=isWide();applyDock();if(wide&&dockOff){p.hidden=true;p.dataset.n='';return}syncDockPos();p.hidden=!sel&&!wide;
   if(!sel){if(wide){if(p.dataset.n!='none'){p.dataset.n='none';p.replaceChildren(mkHide(),em('mascot-mirror','แตะซี่ฟันบนผังเพื่อเริ่มตรวจ'))}}else p.dataset.n='';return}
   const key=sel+'|'+mode;
   if(p.dataset.n!=key){p.dataset.n=key;const q=Math.floor(sel/10)%4,pn=pairOf(sel),exam=mode=='exam';
@@ -421,7 +435,7 @@ function panel(){const p=$('codes'),wide=isWide();applyDock();if(wide&&dockOff){
     $('sh2').hidden=!$('sh2').children.length;
     if(wide)p.prepend(mkHide());
     $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('close').onclick=()=>{sel=null;draw()};renderDetail()}
-  syncOpen();const c=teeth[sel];$('pic').innerHTML=shape(sel)(c?code(sel,c)?.[3]:'#fffdf6');renderPlanPick();renderMsel()}
+  syncDockPos();syncOpen();const c=teeth[sel];$('pic').innerHTML=shape(sel)(c?code(sel,c)?.[3]:'#fffdf6');renderPlanPick();renderMsel()}
 async function films(){const n=sel,pid=$('pt').value,box=$('films');if(!n||!box)return;box.textContent='';
   const dir=`${pid}/${n}`,list=await run(db.storage.from('films').list(dir,{sortBy:{column:'name',order:'desc'}}));if(!list?.length)return;
   const urls=await run(db.storage.from('films').createSignedUrls(list.map(f=>`${dir}/${f.name}`),600));if(sel!=n)return;
@@ -489,7 +503,7 @@ $('save').onclick=async()=>{if(!$('ses').value)return say('เลือกรอ
     await pick();stats()}finally{$('save').disabled=false}};
 $('fill').onclick=fillSound;$('q').oninput=search;$('send').onclick=()=>$('pt').value?enqueue($('pt').value):say('เลือกผู้รับบริการก่อน');document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{$('view').value=b.dataset.view;sel=null;draw()});document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>go(e.dataset.go));go('home');$('view').onchange=draw;$('ses').onchange=()=>{slips=[];$('slippick').textContent='';drawSlips();stats()};$('find').oninput=findChart;$('find').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){e.preventDefault();findFirst?.()}};$('png').onclick=exportPng;$('slipmk').onclick=makeSlips;$('slippr').onclick=printSlips;$('apd').oninput=$('apw').oninput=$('apfill').onchange=drawSlips;$('csv').onclick=csv;
 $('hist').onchange=()=>load(exams.find(e=>e.id==$('hist').value));
-$('intvband').onchange=()=>showForm($('intvband').value);$('csv2').onclick=csvInterview;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$('codes').dataset.n='';draw()});try{matchMedia('(min-width:901px)').addEventListener('change',()=>{$('codes').dataset.n='';draw()})}catch{}$('dockt').onclick=()=>setDock(dockOff);buildKeys();document.addEventListener('keydown',onKey);
+$('intvband').onchange=()=>showForm($('intvband').value);$('csv2').onclick=csvInterview;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$('codes').dataset.n='';draw()});try{matchMedia('(min-width:901px)').addEventListener('change',()=>{$('codes').dataset.n='';draw()})}catch{}$('dockt').onclick=()=>setDock(dockOff);initDockDrag();document.body.classList.toggle('side-off',(()=>{try{return localStorage.getItem('dc_side')=='0'}catch{return false}})());$('sidet').onclick=()=>{const off=!document.body.classList.contains('side-off');document.body.classList.toggle('side-off',off);try{localStorage.setItem('dc_side',off?'0':'1')}catch{}syncDockPos()};addEventListener('resize',()=>syncDockPos());buildKeys();document.addEventListener('keydown',onKey);
 $('bulk').oninput=()=>{const q=runBulk($('bulk').value,true),m=$('bulkmsg');m.textContent=q.msg||'';m.className='nb'+(q.err?' bad':'')};$('bulk').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){e.preventDefault();bulkGo($('bulk').value)}};$('bgo').onclick=()=>bulkGo($('bulk').value);$('bundo').onclick=bulkUndo;initDrag();
 const net=()=>$('net').textContent=navigator.onLine?'ออนไลน์':'ออฟไลน์ (บันทึกไม่ได้)';ononline=onoffline=net;net();start();
 </script></body></html>
